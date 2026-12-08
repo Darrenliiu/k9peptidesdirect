@@ -4,7 +4,7 @@
   --ink: #1d1d1f;
   --muted: #6e6e73;
   --line: #d2d2d7;
-  --accent: #0071e3;
+  --accent: #0B2D5B;
   --danger: #c41e3a;
 }
 .admin {
@@ -66,11 +66,11 @@ table.plain th { color: var(--muted); font-weight: 600; font-size: 12px; text-tr
 .btn.danger { background: var(--danger); color: #fff; }
 .admin label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
 .admin label input, .admin label select { display: block; width: 100%; margin-top: 6px; }
-.pill { display: inline-flex; padding: 2px 8px; border-radius: 99px; background: #e8f2fe; color: #0071e3; font-size: 12px; font-weight: 600; }
+.pill { display: inline-flex; padding: 2px 8px; border-radius: 99px; background: #FDEEF4; color: #0B2D5B; font-size: 12px; font-weight: 600; }
 .pill.requested { background: #fff3cd; color: #7a5b00; }
-.pill.contacted { background: #e8f2fe; color: #0071e3; }
+.pill.contacted { background: #FDEEF4; color: #0B2D5B; }
 .pill.confirmed { background: #d4edda; color: #1e6b34; }
-.pill.shipped { background: #e8eaf6; color: #3949ab; }
+.pill.shipped { background: #FDEEF4; color: #C2185B; }
 .pill.cancelled { background: #f8d7da; color: #842029; }
 .stack { display: grid; gap: 16px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

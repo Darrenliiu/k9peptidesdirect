@@ -5,6 +5,8 @@ import { Breadcrumbs } from "@/components/storefront/Breadcrumbs";
 import { Footer } from "@/components/storefront/Footer";
 import { Header } from "@/components/storefront/Header";
 import { JsonLd } from "@/components/storefront/JsonLd";
+import { Mark } from "@/components/storefront/Logo";
+import { productImage } from "@/lib/brand";
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { BUNDLE_INCLUDES } from "@/lib/catalog-data";
 import { getProductBySlug, listProducts, unitPrice } from "@/lib/catalog";
@@ -33,9 +35,9 @@ export async function generateMetadata({
       : `${product.name} for Dogs`;
   return pageSeo({
     title,
-    description: `${product.shortDescription} Research-grade and lab-verified. Sold for veterinary-guided research use only.`,
+    description: `${product.shortDescription} Research-grade and lab-verified. Sold for research use only.`,
     path: `/product/${product.slug}`,
-    image: product.image,
+    image: productImage(product.image),
   });
 }
 
@@ -72,7 +74,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           productJsonLd({
             name: product.name,
             description: product.description,
-            image: product.image,
+            image: productImage(product.image),
             sku: product.sku,
             slug: product.slug,
             priceCents: price,
@@ -93,8 +95,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
         <div className="w pd">
           <div className="img card">
+            <span className={`stock${product.stock > 0 ? "" : " out"}`}>
+              <i aria-hidden />
+              {product.stock > 0 ? "In stock" : "Sold out"}
+            </span>
             <img
-              src={product.image}
+              src={productImage(product.image)}
               alt={`${product.name} — research-grade canine peptide`}
               width={800}
               height={800}
@@ -103,19 +109,24 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             />
           </div>
           <div>
-            <span className="tag">{product.category}</span>
-            <h1 style={{ color: "var(--navy)", fontSize: 42, marginBottom: 8 }}>{title}</h1>
-            <p className="price" style={{ fontSize: 30, marginTop: 8 }}>
-              {formatMoney(price)}
-            </p>
+            <span className="ds-pill"><Mark size={16} />{product.category}</span>
+            <h1 className="pd-title">{title}</h1>
+            <p className="mono pd-sku">SKU · {product.sku}</p>
+            <p className="price pd-price">{formatMoney(price)}</p>
             <p>{product.description}</p>
+            <dl className="pd-spec">
+              <div><dt>Lab</dt><dd>ACS Laboratory</dd></div>
+              <div><dt>COA</dt><dd>{publishedCoas.length ? <span className="ok">✓ Published</span> : "Coming soon"}</dd></div>
+              <div><dt>Format</dt><dd>{included.length ? `${included.length} vials` : "Lyophilized vial"}</dd></div>
+              <div><dt>Ships</dt><dd>Cold-pack</dd></div>
+            </dl>
             {included.length ? (
               <div className="bundle-includes">
                 <h2 style={{ fontSize: 18, margin: "8px 0 10px" }}>What&apos;s included</h2>
                 <ul>
                   {included.map((item) => (
                     <li key={item.id}>
-                      <a href={`/product/${item.slug}`} style={{ color: "var(--blue)" }}>
+                      <a href={`/product/${item.slug}`}>
                         {item.name}
                       </a>
                       {" — "}
@@ -126,7 +137,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </div>
             ) : null}
             <AddToCart product={product} />
-            <p style={{ fontSize: 14 }}>
+            <p className="pd-assure">
               {publishedCoas.length
                 ? `✓ Latest COA lot ${publishedCoas[0].lot}`
                 : "COA coming soon"}
@@ -141,7 +152,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <summary>Dosing & reconstitution</summary>
               <p>
                 See the{" "}
-                <a href="/dosing" style={{ color: "var(--blue)" }}>
+                <a href="/dosing">
                   research guide
                 </a>
                 . Always follow your veterinarian&apos;s direction.
@@ -162,11 +173,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                       {c.purityPercent ? ` · ${c.purityPercent}%` : ""}
                       {c.labName ? ` · ${c.labName}` : ""}
                       {" — "}
-                      <a href={publicCoaPath(c.id)} target="_blank" rel="noopener noreferrer" style={{ color: "var(--blue)" }}>
+                      <a href={publicCoaPath(c.id)} target="_blank" rel="noopener noreferrer">
                         View
                       </a>
                       {" / "}
-                      <a href={publicCoaPath(c.id, { download: true })} style={{ color: "var(--blue)" }}>
+                      <a href={publicCoaPath(c.id, { download: true })}>
                         Download
                       </a>
                     </li>
@@ -175,7 +186,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               ) : (
                 <p>
                   COA coming soon. Published lot files will appear here and in the{" "}
-                  <a href="/coa" style={{ color: "var(--blue)" }}>
+                  <a href="/coa">
                     COA library
                   </a>
                   . Until then, no certificate should be inferred from this page.

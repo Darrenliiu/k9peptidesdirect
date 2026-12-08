@@ -4,9 +4,10 @@ import { JsonLd } from "@/components/storefront/JsonLd";
 import { NewsletterCta } from "@/components/storefront/Newsletter";
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { featuredProducts, listProducts } from "@/lib/catalog";
-import { Paw } from "@/components/storefront/Logo";
+import { Mark } from "@/components/storefront/Logo";
+import { LAB_LINE, productImage } from "@/lib/brand";
+import { listArticles } from "@/lib/blog";
 import { formatMoney, displayPrice } from "@/lib/money";
-import { BUNDLE_INCLUDES, SEED_PRODUCTS } from "@/lib/catalog-data";
 import { ensureReady } from "@/lib/ensure";
 import { hasDatabase } from "@/lib/db";
 import { pageSeo } from "@/lib/seo";
@@ -15,100 +16,90 @@ import { graphJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 export const metadata = pageSeo({
   title: "K9 Peptides Direct — Research-Grade Canine Peptides",
   description:
-    "Research-grade peptides for canine wellness. Lab-verified vials and protocol bundles, sold for veterinary-guided research use. Cold-pack shipping on every order.",
+    "Research-grade peptides for canine wellness. Lab-verified vials and protocol bundles, sold for research use. Cold-pack shipping on every order.",
   path: "/",
   absoluteTitle: true,
 });
 
-const GOALS = [
-  { g: "Joint & Mobility", d: "Aging joints, hips, everyday movement", i: "goal-joint", href: "/product/joint-pack", tone: "sky" },
-  { g: "Surgery Recovery", d: "Pre/post-op tissue research", i: "goal-surgery", href: "/product/bpc-157", tone: "sage" },
-  { g: "Senior Longevity", d: "Energy and cellular health", i: "goal-senior", href: "/product/senior-pack", tone: "sand" },
-  { g: "Working & Sport", d: "Performance and fast recovery", i: "goal-performance", href: "/product/performance-pack", tone: "dusk" },
-] as const;
-
 const FAQS = [
-  { q: "Where can I see lab results?", a: "Every published certificate of analysis lives in the COA library, searchable by product and lot number." },
-  { q: "How is my order shipped?", a: "Orders ship in insulated cold-pack packaging to help protect lyophilized vials in transit." },
+  { q: "Are your products lab tested?", a: "Yes. Products are third-party lab tested by ACS Laboratory, and published certificates of analysis live in the COA library, searchable by product and lot number." },
+  { q: "How is my order shipped?", a: "Orders ship in insulated cold-pack packaging to help protect lyophilized vials in transit. Cold-pack shipping is free on orders over $150." },
   { q: "What comes in the box?", a: "Single vials include bacteriostatic water, insulin syringes, alcohol pads and a weight-based dosing card." },
   { q: "How can I pay?", a: "Checkout supports Zelle, Cash App, Venmo, PayPal and crypto." },
+  { q: "Do you offer veterinary consults?", a: "No. We don't provide veterinary consults or screening. Please talk with your own licensed veterinarian before starting any peptide protocol." },
 ] as const;
 
-const NAMES = new Map(SEED_PRODUCTS.map((p) => [p.slug, p.name]));
-const includes = (slug: string) => (BUNDLE_INCLUDES[slug] ?? []).map((s) => NAMES.get(s) ?? s).join(" + ");
+const STEPS = [
+  { n: "01", t: "Carefully sourced", d: "Sourced from a trusted supplier, then labeled by product and strength.", i: "/images/tb-500.webp", vial: true },
+  { n: "02", t: "Independently tested", d: "Third-party lab tested by ACS Laboratory, with COAs published.", i: "/images/lab.webp", vial: false },
+  { n: "03", t: "Shipped cold", d: "Insulated cold-pack packaging, typical 1–3 day transit.", i: "/images/hero-dog.webp", vial: false },
+] as const;
 
 export default async function HomePage() {
   if (hasDatabase()) await ensureReady();
   const featured = await featuredProducts();
   const bundles = (await listProducts()).filter((p) => p.category === "Bundles");
-  const [lead, ...rest] = bundles;
+  const minBundle = bundles.length ? Math.min(...bundles.map((b) => displayPrice(b))) : null;
+  const articles = listArticles().slice(0, 3);
 
   return (
     <>
-      <link rel="preload" as="image" href="/images/run.webp" fetchPriority="high" />
+      <link rel="preload" as="image" href="/images/lab.webp" fetchPriority="high" />
       <JsonLd data={graphJsonLd([organizationJsonLd(), websiteJsonLd()])} />
       <Header />
-      <section className="pl-hero">
-        <img className="pl-hero-bg" src="/images/run.webp" alt="Dog running along a beach at sunset" width={1280} height={720} fetchPriority="high" />
-        <div className="pl-hero-in">
-          <p className="eyebrow">Lab-verified · COAs published</p>
+      <section className="ds-hero">
+        <img className="ds-hero-bg" src="/images/lab.webp" alt="Analyst preparing samples in a laboratory" width={1280} height={720} fetchPriority="high" />
+        <div className="w ds-hero-in">
+          <span className="ds-pill"><Mark size={18} />Research use only</span>
           <h1>
-            Peptide support for the dogs who <em>give everything.</em>
+            Canine peptides,<br />
+            <span>verified.</span>
           </h1>
-          <p className="pl-lede">
-            Recovery, mobility, longevity and performance protocols, precision-dosed for canine body weight and backed by
-            third-party COAs.
+          <p className="ds-lede">
+            Research-grade peptides for dogs, third-party lab tested by ACS Laboratory with COAs published. Ordered online,
+            shipped cold.
           </p>
-          <div className="pl-cta">
-            <a className="btn" href="/shop">Shop Peptides</a>
-            <a className="btn glass" href="/dosing">Find a Protocol</a>
+          <div className="ds-cta">
+            <a className="btn n" href="/shop">View products</a>
+            <a className="btn ghost" href="/coa">COA library</a>
           </div>
+          <ul className="ds-checks">
+            <li>ACS Laboratory tested</li>
+            <li>COAs published</li>
+            <li>Cold-pack shipping</li>
+          </ul>
         </div>
-        <ul className="pl-badges" aria-label="Why K9 Peptides Direct">
-          <li>🧪 Third-party HPLC tested</li>
-          <li>❄️ Cold-pack shipping</li>
-          <li>📄 Batch COAs published</li>
-        </ul>
       </section>
 
-      <section className="pl-trust" aria-label="Our standards">
-        <div className="w">
-          <div><b>99%+ purity</b><span>Third-party HPLC tested</span></div>
-          <div><b>Cold-chain</b><span>Insulated shipping</span></div>
-          <div><b>COA library</b><span>Every batch published</span></div>
-          <div><b>Dosing card</b><span>Weight-based, in every box</span></div>
+      <div className="w">
+        <div className="ds-notice">
+          <b>Research Use Only</b>
+          <p>
+            Products are sold for research use only and are not intended to diagnose, treat, cure or prevent any disease.
+            Always consult a licensed veterinarian. We don&apos;t provide veterinary consults or screening.
+          </p>
         </div>
-      </section>
+        <a className="ds-promo" href="/bundles">
+          <span className="ds-promo-img">
+            {bundles.slice(0, 2).map((b) => (
+              <img key={b.id} src={productImage(b.image)} alt="" width={120} height={120} loading="lazy" />
+            ))}
+          </span>
+          <span className="ds-promo-c">
+            <b>
+              Paired protocols <em>{bundles.length} bundles</em>
+            </b>
+            <span>Two or three matched vials in one box{minBundle ? `, from ${formatMoney(minBundle)}` : ""}.</span>
+          </span>
+          <span className="btn n">Shop bundles</span>
+        </a>
+      </div>
 
       <section className="sec">
         <div className="w">
-          <div className="pl-head">
-            <p className="eyebrow">Shop by goal</p>
-            <h2>What does your dog <em>need</em> most?</h2>
-          </div>
-          <div className="pl-goals">
-            {GOALS.map((g) => (
-              <a className={`pl-goal tone-${g.tone}`} href={g.href} key={g.i}>
-                <span className="pl-goal-c">
-                  <h3>{g.g}</h3>
-                  <span>{g.d}</span>
-                  <span className="pl-more">Explore →</span>
-                </span>
-                <img src={`/images/${g.i}.webp`} alt={g.g} loading="lazy" width={576} height={432} />
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="sec alt">
-        <div className="w">
-          <div className="pl-head row">
-            <div>
-              <p className="eyebrow">Favorites</p>
-              <h2>Best sellers</h2>
-            </div>
-            <a className="pl-link" href="/shop">Shop all →</a>
+          <div className="ds-h">
+            <h2>Explore our products</h2>
+            <a href="/shop">All products →</a>
           </div>
           <div className="grid">
             {featured.map((p) => (
@@ -118,95 +109,126 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {lead ? (
-        <section className="sec">
-          <div className="w">
-            <div className="pl-head row">
-              <div>
-                <p className="eyebrow">Protocol bundles</p>
-                <h2>Matched vials, <em>one goal</em></h2>
-              </div>
-              <a className="pl-link" href="/bundles">All bundles →</a>
+      <section className="sec ds-tight">
+        <div className="w ds-duo">
+          <div className="ds-feat">
+            <div>
+              <h2>
+                Third-party
+                <br />
+                <span>tested.</span>
+              </h2>
+              <p>{LAB_LINE} Look up a product&apos;s certificate before you order.</p>
+              <a className="btn n" href="/coa">COA library</a>
             </div>
-            <div className="pl-bento">
-              <a className="pl-b1" href={`/product/${lead.slug}`}>
-                <img src={lead.image} alt={lead.name} loading="lazy" width={600} height={600} />
-                <span>
-                  <span className="eyebrow">Most complete</span>
-                  <h3>{lead.name}</h3>
-                  <span className="pl-inc">{includes(lead.slug)}</span>
-                  <b>{formatMoney(displayPrice(lead))}</b>
-                </span>
-              </a>
-              {rest.slice(0, 4).map((b) => (
-                <a className="pl-bx" href={`/product/${b.slug}`} key={b.id}>
-                  <img src={b.image} alt={b.name} loading="lazy" width={300} height={300} />
-                  <span>
-                    <h3>{b.name}</h3>
-                    <span className="pl-inc">{includes(b.slug)}</span>
-                    <b>{formatMoney(displayPrice(b))}</b>
-                  </span>
-                </a>
-              ))}
-              <div className="pl-bq">
-                <Paw className="pl-bq-paw" />
-                <div>
-                  <h3>Protocol bundles</h3>
-                  <p>Pre-matched vials for a single goal, each with a weight-based dosing card.</p>
-                </div>
-                <a className="btn light" href="/bundles">See all bundles</a>
+            <div className="ds-coa" aria-label="How a certificate of analysis is laid out (example)">
+              <div className="ds-coa-h">
+                <Mark size={18} />
+                <span className="mono">CERTIFICATE OF ANALYSIS</span>
+                <em className="mono">EXAMPLE</em>
               </div>
+              <div className="ds-coa-r"><span>Laboratory</span><b>ACS Laboratory</b></div>
+              <div className="ds-coa-r"><span>Product</span><b>Matches your vial</b></div>
+              <div className="ds-coa-r"><span>Lot number</span><b>Printed on the label</b></div>
+              <div className="ds-coa-lines"><i /><i /><i /><i /></div>
+              <a href="/blog/how-to-read-a-coa">How to read a COA →</a>
             </div>
           </div>
-        </section>
-      ) : null}
+          <div className="ds-feat dark">
+            <div>
+              <h2>
+                Labeled
+                <br />
+                <span>clearly.</span>
+              </h2>
+              <p>
+                Every vial ships with bacteriostatic water, syringes, alcohol pads and a dosing card by your dog&apos;s weight.
+              </p>
+              <a className="btn pink" href="/dosing">Research guide</a>
+            </div>
+            <img src="/images/nad.webp" alt="NAD+ vial" width={400} height={400} loading="lazy" />
+          </div>
+        </div>
+      </section>
 
-      <section className="pl-lab">
-        <img src="/images/lab.webp" alt="Independent quality-control laboratory" loading="lazy" width={1280} height={720} />
-        <div className="pl-lab-c">
-          <p className="eyebrow">Quality first</p>
-          <h2>Tested by a lab, <em>not just trusted.</em></h2>
-          <ul className="pl-checks">
-            <li><b>Independent testing</b><span>Each lot is HPLC- and mass-spec-tested by an independent lab before it ships.</span></li>
-            <li><b>Traceable batches</b><span>Certificates are published for every batch number printed on your vial.</span></li>
-            <li><b>Shipped cold</b><span>Insulated cold-pack packaging on every order.</span></li>
-          </ul>
-          <p>
-            See the <a href="/about">quality standard</a> and <a href="/faq">COA questions</a>.
-          </p>
-          <a className="btn n" href="/coa">Browse COAs</a>
+      <section className="sec ds-tight">
+        <div className="w">
+          <div className="ds-h">
+            <h2>Our process</h2>
+          </div>
+          <ol className="ds-steps">
+            {STEPS.map((s) => (
+              <li key={s.n}>
+                <img className={s.vial ? "vial" : ""} src={s.i} alt="" width={640} height={480} loading="lazy" />
+                <div>
+                  <span className="mono">STEP {s.n}</span>
+                  <h3>{s.t}</h3>
+                  <p>{s.d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <section className="sec">
         <div className="w">
-          <div className="pl-head center">
-            <p className="eyebrow">How it works</p>
-            <h2>Three simple <em>steps</em></h2>
+          <div className="ds-h">
+            <h2>Bundles</h2>
+            <a href="/bundles">All bundles →</a>
           </div>
-          <ol className="pl-steps">
-            <li><h3>Pick a goal</h3><p>Mobility, recovery, longevity or performance. Start with a single vial or a bundle.</p></li>
-            <li><h3>Talk to your vet</h3><p>Review the <a href="/dosing">research guide</a> together, or <a href="/contact">contact us</a> with questions. Always follow your veterinarian&apos;s direction.</p></li>
-            <li><h3>Dose by weight</h3><p>Every vial ships with a weight-based dosing card for small, medium and large dogs.</p></li>
-          </ol>
+          <div className="grid">
+            {bundles.slice(0, 4).map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="sec alt">
-        <div className="w pl-faq">
-          <div>
-            <p className="eyebrow">Questions</p>
-            <h2>Good to <em>know</em></h2>
-            <p><a className="pl-link" href="/faq">Read the full FAQ →</a></p>
-            <img src="/images/goal-senior.webp" alt="Senior dog resting outdoors" loading="lazy" width={576} height={432} />
+      <section className="sec ds-tight">
+        <div className="w">
+          <div className="ds-h">
+            <h2>Learn</h2>
+            <a href="/blog">All articles →</a>
           </div>
-          <div>
-            {FAQS.map((f) => (
-              <details className="pl-q" key={f.q}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
+          <div className="ds-posts">
+            {articles.map((a) => (
+              <a key={a.slug} href={`/blog/${a.slug}`} className="ds-post">
+                <img src={a.image} alt={a.imageAlt} width={640} height={400} loading="lazy" />
+                <span className="mono">{a.category.toUpperCase()}</span>
+                <h3>{a.title}</h3>
+              </a>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec ds-tight">
+        <div className="w">
+          <div className="ds-faqbox">
+            <div className="ds-h">
+              <div>
+                <h2>Frequently asked questions</h2>
+                <p className="ds-sub">
+                  Everything you need to know about our products and process. <a href="/faq">Read the full FAQ →</a>
+                </p>
+              </div>
+            </div>
+            <div className="ds-faq">
+              {FAQS.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+          <div className="ds-help">
+            <div>
+              <h2>Talk to a human.</h2>
+              <p>Questions about an order, a COA or shipping? Our team answers.</p>
+            </div>
+            <a className="btn n" href="/contact">Contact support</a>
           </div>
         </div>
       </section>

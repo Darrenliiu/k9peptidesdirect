@@ -1,7 +1,7 @@
 const AUTHOR = "K9 Peptides Direct Editorial";
 
 const COMPLIANCE =
-  "Educational information only. Products discussed here are sold for research and veterinary-guided use. They are not intended to diagnose, treat, cure, or prevent any disease. Statements have not been evaluated by the U.S. Food and Drug Administration. Always consult a licensed veterinarian who knows your dog before considering any protocol.";
+  "Educational information only. Products discussed here are sold for research use. They are not intended to diagnose, treat, cure, or prevent any disease. Statements have not been evaluated by the U.S. Food and Drug Administration. Always consult a licensed veterinarian who knows your dog before considering any protocol.";
 
 export const ARTICLES = [
   {
@@ -106,7 +106,7 @@ A research listing can still be useful if you treat it as chemistry plus paperwo
 
 - **Identity.** What sequence or name is claimed, and how was it checked? Mass spectrometry and HPLC are tools, not marketing adjectives.
 - **Purity.** A percentage is a laboratory result for a method and a lot. It is not a clinical grade.
-- **Intended use.** Research and veterinary-guided use is a limitation, not fine print to skip.
+- **Intended use.** Research-use-only is a limitation, not fine print to skip.
 - **Handling.** Freeze-dried material and a reconstituted solution are different stability problems. See [storage, handling, and reconstitution basics](/blog/peptide-storage-handling).
 - **Veterinary context.** Weight, other medications, and concurrent disease belong to a licensed veterinarian, not a product page.
 
@@ -116,7 +116,7 @@ The [research guide](/dosing) on this site is an educational reference with plac
 
 Nothing in the definitions above implies that peptides are appropriate, safe, or useful for a particular dog. NIH glossaries describe chemistry. MeSH describes classification. FDA and AVMA describe the legal and professional setting for animal drugs.
 
-Owners who want a next step have three practical ones that stay inside that setting. First, bring the actual question to the veterinarian who already knows the dog — mobility, recovery after a procedure, senior screening, or something else — and ask what evidence exists in dogs. Second, if you are comparing research materials, read the lot paperwork rather than the nickname. Third, if you browse [the shop](/shop), treat every page as a catalog entry for veterinary-guided research, not as a treatment plan.
+Owners who want a next step have three practical ones that stay inside that setting. First, bring the actual question to the veterinarian who already knows the dog — mobility, recovery after a procedure, senior screening, or something else — and ask what evidence exists in dogs. Second, if you are comparing research materials, read the lot paperwork rather than the nickname. Third, if you browse [the shop](/shop), treat every page as a catalog entry for research use, not as a treatment plan.
 
 Peptides are short amino-acid chains. That sentence is enough chemistry to start. Everything after it — species, route, lot quality, and whether a veterinarian is involved — is where the careful reading begins.`,
   },
@@ -180,7 +180,7 @@ Peptides are short amino-acid chains. That sentence is enough chemistry to start
 
 > ${COMPLIANCE} Most of the peptide papers cited here used rodents, cultured cells, or explants. Findings in those systems do not establish veterinary outcomes in dogs.
 
-If you need the chemistry first, start with [what peptides are](/blog/what-are-peptides). Catalog pages for [BPC-157](/product/bpc-157) and [TB-500](/product/tb-500) are listings for research and veterinary-guided use, not evaluated drugs.
+If you need the chemistry first, start with [what peptides are](/blog/what-are-peptides). Catalog pages for [BPC-157](/product/bpc-157) and [TB-500](/product/tb-500) are listings for research use, not evaluated drugs.
 
 ## BPC-157 is a 15-amino-acid fragment studied mainly in rats
 

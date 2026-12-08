@@ -160,7 +160,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           <div className="w">
             <h2>Related products</h2>
             <p>
-              Catalog listings for veterinary-guided research — not evaluated by the FDA and not a
+              Catalog listings for research use — not evaluated by the FDA and not a
               treatment plan. See the{" "}
               <a href="/dosing" style={{ color: "var(--blue)" }}>
                 research guide

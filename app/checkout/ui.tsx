@@ -299,7 +299,7 @@ export function CheckoutForm({ email: initialEmail, payNow = false }: { email: s
           <label className="co-check">
             <input type="checkbox" checked={vet} onChange={(e) => setVet(e.target.checked)} />
             <span>
-              I understand products are sold for research and veterinary-guided use only, are not
+              I understand products are sold for research use only, are not
               intended to diagnose, treat, cure or prevent any disease, and I will consult a licensed
               veterinarian before use.
             </span>

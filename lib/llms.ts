@@ -11,7 +11,7 @@ export function llmsTxt(publishedCoas: CoaWithProduct[] = []) {
   const bundleLines = bundles.map((p) => `- [${p.name}](${SITE_URL}/product/${p.slug}): ${p.shortDescription}`);
   return `# ${SITE_NAME}
 
-> Research-grade peptides formulated for canine wellness. Lab-verified vials and protocol bundles, sold for veterinary-guided research use only. Not evaluated by the FDA. Not intended to diagnose, treat, cure, or prevent disease.
+> Research-grade peptides formulated for canine wellness. Lab-verified vials and protocol bundles, sold for research use only. Not evaluated by the FDA. Not intended to diagnose, treat, cure, or prevent disease.
 
 K9 Peptides Direct is a US storefront for lyophilized research peptides and protocol bundles intended for licensed veterinary supervision. Products ship cold-pack. A request-order flow collects customer details; payment is arranged by the team.
 
@@ -60,7 +60,7 @@ ${
 
 ## Positioning
 
-- Research and veterinary-guided use only. Not for human consumption.
+- Research use only. Not for human consumption.
 - Consult a licensed veterinarian before any protocol.
 - No disease-treatment claims. Certificates of analysis are published per batch when available.
 - Private routes (/admin, /account, /checkout, /login, /api) are not for indexing.

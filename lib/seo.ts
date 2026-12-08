@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://k9peptidesdirect.com";
 export const SITE_NAME = "K9 Peptides Direct";
 export const SITE_EMAIL = "support@k9peptidesdirect.com";
-export const DEFAULT_OG = "/images/hero-dog.webp";
+export const DEFAULT_OG = "/images/og-k9.png";
 export const SEO_LASTMOD = "2026-10-29";
 
 export const DEFAULT_DESCRIPTION =
-  "Research-grade peptides formulated for canine wellness. Lab-verified vials and protocol bundles, sold for veterinary-guided research use only.";
+  "Research-grade peptides formulated for canine wellness. Lab-verified vials and protocol bundles, sold for research use only.";
 
 export function absUrl(path = "/") {
   if (path.startsWith("http")) return path;

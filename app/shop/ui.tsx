@@ -12,6 +12,8 @@ type ShopProduct = {
   image: string;
   priceCents: number;
   salePriceCents?: number | null;
+  sku?: string;
+  stock?: number;
 };
 
 export function ShopFilters({
