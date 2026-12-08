@@ -1,0 +1,12 @@
+type P = { size?: number };
+const base = (size: number) => ({ width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true });
+export const Search = ({ size = 20 }: P) => (<svg {...base(size)}><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>);
+export const User = ({ size = 20 }: P) => (<svg {...base(size)}><circle cx="12" cy="8.5" r="3.8" /><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3" /></svg>);
+export const Bag = ({ size = 20 }: P) => (<svg {...base(size)}><path d="M5 8h14l-1.2 12H6.2L5 8Z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></svg>);
+export const Plus = ({ size = 18 }: P) => (<svg {...base(size)}><path d="M12 5v14M5 12h14" /></svg>);
+export const Arrow = ({ size = 16 }: P) => (<svg {...base(size)}><path d="M5 12h14M13 6l6 6-6 6" /></svg>);
+export const Check = ({ size = 16 }: P) => (<svg {...base(size)}><path d="m5 12.5 4.2 4L19 7" /></svg>);
+export const Flask = ({ size = 20 }: P) => (<svg {...base(size)}><path d="M9 3h6M10 3v6L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3" /><path d="M7.5 14h9" /></svg>);
+export const Doc = ({ size = 20 }: P) => (<svg {...base(size)}><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 13h6M10 17h6" /></svg>);
+export const Snow = ({ size = 20 }: P) => (<svg {...base(size)}><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" /><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2" /></svg>);
+export const Scale = ({ size = 20 }: P) => (<svg {...base(size)}><rect x="3.5" y="4" width="17" height="16" rx="3" /><path d="M8.5 9.5a5 5 0 0 1 7 0L12 12.5" /></svg>);
