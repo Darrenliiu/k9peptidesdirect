@@ -202,3 +202,4 @@
 .bc .bc-hero h1{font-size:clamp(50px,7.8vw,122px)}
 .bc .bc-foot-mark{font-size:clamp(28px,7.2vw,116px)}
 @media (max-width:600px){.bc .bc-hero::after{background:linear-gradient(180deg,rgba(10,10,10,.35) 0%,rgba(10,10,10,0) 25%,rgba(10,10,10,.2) 45%,rgba(10,10,10,.78) 100%)}}
+.bc .bc-foot-mark{font-size:clamp(28px,9.4vw,150px)}

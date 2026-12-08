@@ -2,6 +2,7 @@ export function MockBar({ dir, name }: { dir: "a" | "b" | "c"; name: string }) {
   const link = { color: "#9fd0ff", textDecoration: "underline" } as const;
   return (
     <div
+      data-mockbar
       style={{
         position: "fixed", bottom: 12, left: "50%", transform: "translateX(-50%)", zIndex: 1000,
         background: "rgba(12,12,14,.9)", color: "#fff", font: "500 12px/1.2 system-ui, sans-serif",

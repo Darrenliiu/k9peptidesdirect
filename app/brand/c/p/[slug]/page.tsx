@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { all, getProduct, LAB_LINE, related, weights } from "../../../data";
+import { all, getProduct, LAB_LINE, related, specLine, weights } from "../../../data";
 import { NAME, Shell, Tile } from "../../ui";
 
 export const dynamicParams = false;
@@ -21,11 +21,12 @@ export default async function CProduct({ params }: { params: Promise<{ slug: str
         <div className="bc-pdp-info">
           <span className="bc-mono dot">{p.isBundle ? `${p.includes.length}-VIAL PROTOCOL` : `PEPTIDE · ${p.category.toUpperCase()}`}</span>
           <h1>{p.name}</h1>
-          <p className="bc-pdp-short">{p.shortDescription}</p>
+          <p className="bc-pdp-short">{specLine(p)}</p>
           <div className="bc-pdp-price"><span>{p.price}</span><small>{p.isBundle ? "per set" : "per vial"} · free cold-pack shipping over $150</small></div>
           <div className="bc-pdp-opt"><span className="bc-mono">DOG&apos;S WEIGHT</span><div>{weights.map((w, i) => (<button type="button" key={w} className={i === 1 ? "on" : ""}>{w}</button>))}</div></div>
           <a className="bc-btn volt wide" href={`/product/${p.slug}`}>Add to cart</a>
           <ul className="bc-pdp-list">
+            <li><b>Overview</b><span>{p.description}</span></li>
             <li><b>In the box</b><span>{p.boxContents}</span></li>
             <li><b>Research focus</b><span>{p.researchOverview}</span></li>
             <li><b>Lab testing</b><span>{LAB_LINE} <a href="/coa">COA library →</a></span></li>

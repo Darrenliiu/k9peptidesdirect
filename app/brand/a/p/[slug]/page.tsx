@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { all, getProduct, LAB_LINE, related, weights } from "../../../data";
+import { all, getProduct, LAB_LINE, related, specLine, weights } from "../../../data";
 import { Arrow, Doc, Flask, Snow } from "../../../icons";
 import { NAME, Shell, Tile, Vials } from "../../ui";
 
@@ -24,7 +24,7 @@ export default async function AProduct({ params }: { params: Promise<{ slug: str
           <p className="ba-crumb"><a href="/brand/a/shop">Shop</a> / {p.category}</p>
           <h1>{p.name}</h1>
           <p className="ba-pdp-price">{p.price}</p>
-          <p className="ba-pdp-short">{p.shortDescription}</p>
+          <p className="ba-pdp-short">{specLine(p)}</p>
           <div className="ba-opt"><span>Dog&apos;s weight</span><div>{weights.map((w, i) => (<button type="button" key={w} className={i === 1 ? "on" : ""}>{w}</button>))}</div></div>
           <a className="ba-btn wide" href={`/product/${p.slug}`}>Add to cart · {p.price}</a>
           <div className="ba-pdp-badges"><span><Flask size={18} />Third-party tested</span><span><Doc size={18} />COA published</span><span><Snow size={18} />Cold-pack shipped</span></div>

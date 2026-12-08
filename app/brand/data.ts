@@ -25,6 +25,13 @@ function toM(p: SeedProduct): MProduct {
 }
 
 export const all = SEED_PRODUCTS.map(toM);
+
+/** Neutral one-liner for mockup headers (no benefit claims). */
+export function specLine(p: MProduct) {
+  return p.isBundle
+    ? `${p.includes.map((i) => i.name).join(" + ")} · ${p.includes.length} vials with supplies and dosing cards`
+    : `${p.category} · lyophilized vial · weight-based dosing card included`;
+}
 export const singles = all.filter((p) => !p.isBundle);
 export const bundles = all.filter((p) => p.isBundle);
 export const getProduct = (slug: string) => all.find((p) => p.slug === slug) ?? null;
