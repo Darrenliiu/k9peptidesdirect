@@ -93,3 +93,4 @@ fieldset.co-card{display:flex;flex-direction:column;gap:12px}
 /* keep the visually-hidden payment radios inside their tab (fixes horizontal overflow) */
 .co-tab{position:relative}
 .co-tab input{top:0;left:0;width:1px!important;height:1px;min-height:0;margin:0}
+.co-promo button{flex:0 0 auto;width:auto;height:auto;border-radius:999px;padding:0 18px;aspect-ratio:auto;align-self:stretch}
