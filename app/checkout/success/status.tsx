@@ -1,9 +1,51 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export function PaymentStatus({ order, initial }: { order: string; initial: string }) {
+import { gaEvent } from "@/components/analytics/GoogleAnalytics";
+
+export type PurchaseItem = {
+  item_id: string;
+  item_name: string;
+  quantity: number;
+  price: number;
+};
+
+export function PaymentStatus({
+  order,
+  initial,
+  value,
+  items,
+}: {
+  order: string;
+  initial: string;
+  value?: number;
+  items?: PurchaseItem[];
+}) {
   const [status, setStatus] = useState(initial);
+  const purchaseSent = useRef(false);
+
+  useEffect(() => {
+    if (status !== "paid" || purchaseSent.current) return;
+    const key = `ga4_purchase_${order}`;
+    try {
+      if (sessionStorage.getItem(key)) {
+        purchaseSent.current = true;
+        return;
+      }
+      sessionStorage.setItem(key, "1");
+    } catch {
+      // ignore storage errors; still send once this mount
+    }
+    purchaseSent.current = true;
+    gaEvent("purchase", {
+      transaction_id: order,
+      value: value ?? 0,
+      currency: "USD",
+      items: items ?? [],
+    });
+  }, [status, order, value, items]);
+
   useEffect(() => {
     if (status === "paid") return;
     let tries = 0;
