@@ -22,7 +22,17 @@ export default async function SuccessPage({
         <Header />
         <section className="sec">
           <div className="w">
-            <PaymentStatus order={order} initial={row.paymentStatus} />
+            <PaymentStatus
+              order={order}
+              initial={row.paymentStatus}
+              value={row.totalCents / 100}
+              items={row.items.map((item) => ({
+                item_id: item.sku || item.productId || item.id,
+                item_name: item.variantName ? `${item.name} (${item.variantName})` : item.name,
+                quantity: item.quantity,
+                price: item.unitPriceCents / 100,
+              }))}
+            />
             <p>
               <a className="btn" href="/account/orders">
                 View order history

@@ -1,3 +1,4 @@
+import { BeginCheckoutEvent } from "@/components/analytics/BeginCheckoutEvent";
 import { Footer } from "@/components/storefront/Footer";
 import { Header } from "@/components/storefront/Header";
 import { noIndexSeo } from "@/lib/seo";
@@ -21,6 +22,7 @@ export default async function CheckoutPage({
   const payNow = preview || paymentMode() === "peerpay";
   return (
     <>
+      <BeginCheckoutEvent />
       <Header />
       <section className="co-wrap">
         <div className="w">
