@@ -827,3 +827,49 @@ footer a{margin:0;padding:3px 0}
 }
 .bundle-includes{background:var(--pink-soft);border:1px solid var(--pink-line);border-radius:var(--r-md)}
 .ds-promo-img img{background:#F3F0F1;mix-blend-mode:normal;outline:1px solid #0000000f;outline-offset:-1px}
+
+/* ================= Blue tweak (preview only) =================
+   Dark surfaces move from navy #0B2D5B to a lighter periwinkle-indigo (--blue-surface).
+   --navy stays for body text, wordmark and button labels, so text stays dark (AA). */
+:root{
+ --blue-surface:#3A4B82;          /* A: periwinkle-indigo */
+ --blue-surface-2:#44568F;
+ --pink-on-blue:#F9B8CF;          /* lighter blush for small pink text on the new blue (5.1:1) */
+}
+/* ticker */
+.bar.ds-tick{background:var(--blue-surface)}
+/* footer */
+footer{background:var(--blue-surface)}
+footer .foot-lab,footer .nl-blurb,footer .foot-legal{color:#D3DBEC}
+/* dark feature card */
+.ds-feat.dark{background:var(--blue-surface);background-color:var(--blue-surface);border-color:var(--blue-surface)}
+.ds-feat.dark h2 span{color:var(--pink-on-blue)}
+/* process step captions: same navy-tinted gradient, in the new blue */
+.ds-steps li>div{background:linear-gradient(180deg,#3A4B8200 0,#3A4B82cc 46%,#3A4B82f5 100%)}
+footer h4{color:var(--pink-on-blue)}
+footer::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 30'%3E%3Cg stroke='%233A4B82' stroke-width='2'%3E%3Cpolygon fill='%23F48FB1' points='13,3 24,9 24,21 13,27 2,21 2,9'/%3E%3Cpolygon fill='%23F48FB1' points='38,3 49,9 49,21 38,27 27,21 27,9'/%3E%3Cpolygon fill='%23F48FB1' points='63,3 74,9 74,21 63,27 52,21 52,9'/%3E%3C/g%3E%3C/svg%3E")}
+/* hero photo: anchor on the dog (right side); on mobile (<=767px) the dog sits in its own band under the trust list, fading in from the top and left */
+.ds-hero-bg{object-position:78% 50%}
+@media(max-width:1023px){
+ .ds-hero-bg{opacity:1;object-position:74% 35%;-webkit-mask-image:linear-gradient(180deg,#0000 0%,#0000 30%,#000 75%);mask-image:linear-gradient(180deg,#0000 0%,#0000 30%,#000 75%)}
+}
+/* hero-3 (Border Collie): on phones the dog sits in its own band under the buttons, fading in from the top and left */
+@media(max-width:640px){
+ .ds-hero-in{padding-bottom:300px}
+ .ds-hero-bg{inset:auto 0 0 auto;width:86%;height:420px;object-fit:cover;object-position:70% 55%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%),linear-gradient(180deg,transparent 0%,#000 22%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%),linear-gradient(180deg,transparent 0%,#000 22%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+}
+/* hero-3: large phones / small tablets (641–767px) keep the dog in its own band under the trust list */
+@media(min-width:641px) and (max-width:767px){
+ .ds-hero-in{padding-bottom:340px}
+ .ds-hero-bg{inset:auto 0 0 auto;width:70%;height:440px;object-fit:cover;object-position:72% 60%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%),linear-gradient(180deg,transparent 0%,#000 18%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%),linear-gradient(180deg,transparent 0%,#000 18%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+}
+/* hero-3: tablets (768–1023px) use a right-side photo with a left + top fade, like desktop, so the copy stays clear */
+@media(min-width:768px) and (max-width:1023px){
+ .ds-hero-bg{inset:0 0 0 auto;width:52%;height:100%;object-position:70% 60%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 25%),linear-gradient(180deg,transparent 0%,#000 15%);mask-image:linear-gradient(90deg,transparent 0%,#000 25%),linear-gradient(180deg,transparent 0%,#000 15%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+}
