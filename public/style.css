@@ -879,3 +879,6 @@ footer::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www
    The chat bubble itself stays; tapping it opens the chat. To turn the greeting off at the source instead:
    Tawk dashboard > Administration > Settings > Triggers. */
 #message-preview{display:none!important}
+/* Tawk.to: hide the "We Are Here!" attention-grabber text that curves around the bubble and overlaps text on phones.
+   Source setting: Tawk dashboard > Administration > Channels > Chat Widget > Widget Appearance > Advanced. */
+#chat-bubble{display:none!important}
