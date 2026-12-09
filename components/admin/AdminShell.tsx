@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { signOutAction } from "@/app/actions/auth";
+import { Mark } from "@/components/storefront/Logo";
 
 const LINKS = [
   ["/admin", "Dashboard"],
@@ -18,7 +19,10 @@ export function AdminShell({ email, children }: { email?: string; children: Reac
   return (
     <div className="admin">
       <aside className="aside">
-        <h1>K9 Back office</h1>
+        <h1 style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <Mark size={28} />
+          <span>K9 Back office</span>
+        </h1>
         <nav>
           {LINKS.map(([href, label]) => {
             const on = href === "/admin" ? path === "/admin" : path.startsWith(href);

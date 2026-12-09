@@ -1,17 +1,44 @@
+import { useId } from "react";
 import { BRAND } from "@/lib/brand";
-import { markPath, markPathSmall, markViewBox, markViewBoxSmall, wordBold, wordRegular, wordViewBox } from "./logo-paths";
+import { wordBold, wordRegular, wordViewBox } from "./logo-paths";
+import { glossBottom, glossTop, markFlat, markGlossy, markTiny, type MarkVariant } from "./glossy-mark";
 
-/** v5c hex-paw mark: seven flat blush-pink tiles separated by thin gutters, no outline (15° tilt). */
-const SMALL_MAX = 32; // px: at or below this the mark uses the small-size cut and deep pink on light backgrounds
+/**
+ * Glossy hex-paw mark: seven pink hexagon tiles with a navy outline (pad tiles share outlines) and a white gloss crescent.
+ * Size ladder: >= 27px glossy; 25-26px flat (same outline, no gloss); <= 24px tiny (heavier outline and gutters).
+ * Nav mark: 35px desktop, 29px mobile (about 1.6x the wordmark cap height).
+ * On dark backgrounds the navy outline merges into a navy surface, so the gutters read as gaps.
+ */
+const FLAT_MAX = 26;
+const TINY_MAX = 24;
 
 export function Mark({ size = 34, className, onDark = false }: { size?: number; onDark?: boolean; className?: string }) {
-  const small = size <= SMALL_MAX;
-  const vb = small ? markViewBoxSmall : markViewBox;
-  const [, , w, h] = vb.split(" ").map(Number);
-  const fill = small && !onDark ? BRAND.pinkDeep : BRAND.pink;
+  const gid = "mk" + useId().replace(/[^a-zA-Z0-9]/g, "");
+  const v: MarkVariant = size <= TINY_MAX ? markTiny : size <= FLAT_MAX ? markFlat : markGlossy;
+  const glossy = v === markGlossy;
+  const fill = glossy ? `url(#${gid})` : BRAND.pink;
   return (
-    <svg className={className ? `k9-mark ${className}` : "k9-mark"} width={(size * w) / h} height={size} viewBox={vb} aria-hidden focusable="false">
-      <path d={small ? markPathSmall : markPath} fill={fill} />
+    <svg
+      className={className ? `k9-mark ${className}` : "k9-mark"}
+      width={(size * v.w) / v.h}
+      height={size}
+      viewBox={`0 0 ${v.w} ${v.h}`}
+      aria-hidden
+      focusable="false"
+    >
+      {glossy && (
+        <defs>
+          <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={glossTop} />
+            <stop offset="1" stopColor={glossBottom} />
+          </linearGradient>
+        </defs>
+      )}
+      <path d={v.navy} fill={BRAND.navy} />
+      {v.tiles.map((d, i) => (
+        <path key={i} d={d} fill={fill} />
+      ))}
+      {glossy && v.gloss.map((d, i) => <path key={"g" + i} d={d} fill="#fff" fillOpacity={0.6} />)}
     </svg>
   );
 }
@@ -35,7 +62,7 @@ export function Wordmark({ height = 22, onDark = false }: { height?: number; onD
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <a className="logo" href="/" aria-label={`${BRAND.name} home`}>
-      <Mark size={36} onDark={light} />
+      <Mark size={35} onDark={light} />
       <Wordmark height={21} onDark={light} />
     </a>
   );
