@@ -896,10 +896,10 @@ main:focus{outline:0}
 
 /* Tawk.to chat bubble (64x60, bottom-right, 12px in on phones) */
 @media(max-width:1023px){
- #min-widget{transition:transform .25s ease,opacity .2s ease,visibility 0s linear 0s}
- html.tawk-away #min-widget{transform:translateY(96px)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:transform .25s ease,opacity .2s ease,visibility 0s linear .25s}
- /* the last content on every page clears the bubble (64x60 + 12px offset + safe area) */
- footer{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+ #min-widget{transition:transform .18s ease,opacity .18s ease,visibility 0s linear 0s}
+ html.tawk-away #min-widget{transform:translateY(96px)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:transform .18s ease,opacity .18s ease,visibility 0s linear .18s}
+ /* the last content on every page clears the bubble (60px bubble + 12px offset + 24px gap = 96px, + safe area) */
+ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
  .co-wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
 @media(prefers-reduced-motion:reduce){#min-widget,html.tawk-away #min-widget{transition:none!important}}

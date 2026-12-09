@@ -9,57 +9,12 @@ const TAWK_SRC = "https://embed.tawk.to/6b1914e5f0ea2143cbfb6312/1k9cvj81b";
 const MOBILE_QUERY = "(max-width: 1023px)"; // phones and tablets (the burger-menu layout)
 /** Things the bubble must never sit on top of (checkout: payment tabs, promo code, Place order). */
 const AVOID = ".co-tabs, .co-promo, .co-cta, .co-ack";
-/** Vertical distance (px) from the top/bottom of the page where the bubble is always allowed (footer has matching bottom padding). */
-const EDGE = 140;
+/** How long after scrolling stops before the bubble comes back (ms). */
+const IDLE_SHOW_MS = 600;
+/** Ignore tiny scroll jitter (px) when deciding the scroll direction. */
+const SCROLL_DELTA = 4;
 /** Load Tawk on first interaction, or after this long, so it never competes with the page's own load. */
 const IDLE_LOAD_MS = 6000;
-
-/** Elements that count as "content" if the bubble would sit on top of them. */
-const CONTENT_TAGS = new Set([
-  "A", "BUTTON", "INPUT", "SELECT", "TEXTAREA", "IMG", "P", "H1", "H2", "H3", "H4", "H5", "H6", "LI", "SPAN", "LABEL",
-  "SUMMARY", "DT", "DD", "TD", "TH", "SMALL", "STRONG", "EM", "B", "SVG", "VIDEO", "BLOCKQUOTE", "FIGCAPTION",
-]);
-
-function hasDirectText(el: Element) {
-  return Array.from(el.childNodes).some((n) => n.nodeType === 3 && (n.textContent || "").trim().length > 1);
-}
-function isInteractive(el: Element) {
-  return el.hasAttribute("href") || el.getAttribute("role") === "button" || el.hasAttribute("onclick");
-}
-/** A layout box that paints a photo or gradient background (cards, banners, tiles). */
-function isMediaBox(el: Element) {
-  const bg = getComputedStyle(el).backgroundImage;
-  return bg !== "none" && /url\(|gradient\(/.test(bg) && !el.matches(".sec, .alt, .w, .ds-hero, body, main") && el.getBoundingClientRect().width > 40 && el.getBoundingClientRect().width < window.innerWidth * 0.98;
-}
-
-/** True when the 64x60 bubble spot (bottom-right, 12px in) currently sits on top of page content. */
-function bubbleCoversContent() {
-  // Use the real position of the bubble (Tawk moves its container around with transforms), not an assumed corner offset.
-  const frame = document.querySelector<HTMLElement>("#min-widget iframe");
-  if (!frame) return false;
-  const r = frame.getBoundingClientRect();
-  if (r.width < 10 || r.height < 10 || r.top >= window.innerHeight || r.left >= window.innerWidth) return false;
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const cx = r.left + r.width / 2;
-  const cy = r.top + r.height / 2;
-  const xs = [r.left + 4, r.left + r.width * 0.25, cx, r.left + r.width * 0.75, r.right - 4];
-  const ys = [r.top + 4, r.top + r.height * 0.25, cy, r.top + r.height * 0.75, r.bottom - 4];
-  for (const x of xs) {
-    for (const y of ys) {
-      if (x < 0 || y < 0 || x >= w || y >= h) continue;
-      for (const el of document.elementsFromPoint(x, y)) {
-        if (el.tagName === "IFRAME" || el.closest("#min-widget")) continue;
-        if (el === document.documentElement || el === document.body) break;
-        if (el.classList.contains("ds-hero-bg") || (el.tagName === "IMG" && el.getAttribute("alt") === "")) continue;
-        if (CONTENT_TAGS.has(el.tagName.toUpperCase()) || hasDirectText(el) || isInteractive(el) || isMediaBox(el)) return true;
-        // plain layout wrappers (div/section/details ...): keep looking underneath
-      }
-    }
-  }
-  return false;
-}
-
 type TawkApi = {
   hideWidget?: () => void;
   showWidget?: () => void;
@@ -111,9 +66,9 @@ function injectTawk(openWhenReady = false) {
  * Tawk.to live chat bubble, public storefront pages only (never on /admin).
  *
  * - Loaded on first interaction (or ~6s after load) instead of at page load, to keep LCP/TBT clean.
- * - On phones the bubble never sits on content: it slides away while scrolling down, while a form field has focus,
- *   while the mobile menu is open, and whenever the checkout payment tabs / promo code / Place order are on screen.
- *   It comes back on scroll-up, and at the very top and bottom of a page (the footer is padded to clear it).
+ * - On phones and tablets (<=1023px): hidden while scrolling down; back ~600ms after scrolling stops or immediately
+ *   on scroll up. Also hidden while a form field has focus, while the mobile menu is open, and while the checkout
+ *   payment tabs / promo code / Place order are on screen. The footer is padded so the last content clears it.
  */
 export function TawkChat() {
   const pathname = usePathname() || "";
@@ -160,33 +115,29 @@ export function TawkChat() {
     if (hidden) window.Tawk_API?.hideWidget?.();
   }, [hidden]);
 
-  // Mobile: keep the bubble off the content.
+  // Mobile/tablet (<=1023px): simple scroll-direction behaviour.
+  // - Hidden while scrolling down; back ~600ms after scrolling stops, or immediately on scroll up.
+  // - Also hidden while a form field has focus, while the mobile menu is open, and while the checkout
+  //   payment tabs / promo code / acknowledgements / Place order are on screen.
+  // No content hit-testing and no periodic recheck, so the bubble never flickers at rest.
   useEffect(() => {
     if (hidden) return;
     const mq = window.matchMedia(MOBILE_QUERY);
     const root = document.documentElement;
     let lastY = window.scrollY;
     let away = false;
-    let scrollAway = false;
+    let scrollDown = false;
     let typing = false;
     let avoidVisible = false;
     let raf = 0;
+    let idleTimer = 0;
     let io: IntersectionObserver | null = null;
 
-    const apply = (next: boolean) => {
-      if (next === away) return;
+    const sync = () => {
+      const next = avoidVisible || typing || scrollDown || document.body.classList.contains("nav-open");
+      if (next === away) return; // one state change per cycle, only when the result actually changes
       away = next;
       root.classList.toggle("tawk-away", next);
-    };
-
-    const compute = () => {
-      apply(
-        avoidVisible ||
-          typing ||
-          scrollAway ||
-          document.body.classList.contains("nav-open") ||
-          bubbleCoversContent(),
-      );
     };
 
     const onScroll = () => {
@@ -195,30 +146,30 @@ export function TawkChat() {
         raf = 0;
         const y = window.scrollY;
         const dy = y - lastY;
-        if (Math.abs(dy) > 6) {
+        if (Math.abs(dy) >= SCROLL_DELTA) {
           lastY = y;
-          const max = document.documentElement.scrollHeight - window.innerHeight;
-          const edgeZone = y < EDGE || y > max - EDGE;
-          // Hide while scrolling down (reading forward); allow it on the way back up only if it would not cover content.
-          scrollAway = dy > 0 && !edgeZone;
+          scrollDown = dy > 0;
         }
-        compute();
+        window.clearTimeout(idleTimer);
+        idleTimer = window.setTimeout(() => {
+          scrollDown = false;
+          sync();
+        }, IDLE_SHOW_MS);
+        sync();
       });
     };
-
-    const recompute = compute;
 
     const isField = (el: EventTarget | null) =>
       el instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && !(el as HTMLInputElement).type?.match(/^(checkbox|radio|hidden|range)$/);
     const onFocusIn = (e: FocusEvent) => {
       if (isField(e.target)) {
         typing = true;
-        recompute();
+        sync();
       }
     };
     const onFocusOut = () => {
       typing = false;
-      window.setTimeout(recompute, 50);
+      window.setTimeout(sync, 50);
     };
 
     const watchAvoid = () => {
@@ -233,28 +184,25 @@ export function TawkChat() {
           else seen.delete(en.target);
         }
         avoidVisible = seen.size > 0;
-        recompute();
+        sync();
       });
       els.forEach((el) => io!.observe(el));
     };
 
-    const nav = new MutationObserver(recompute);
+    const nav = new MutationObserver(sync);
     const timers: number[] = [];
-    let poll = 0;
     const start = () => {
       if (!mq.matches) {
         root.classList.remove("tawk-away");
         return;
       }
+      lastY = window.scrollY;
       window.addEventListener("scroll", onScroll, { passive: true });
       document.addEventListener("focusin", onFocusIn);
       document.addEventListener("focusout", onFocusOut);
       nav.observe(document.body, { attributes: true, attributeFilter: ["class"] });
       watchAvoid();
-      recompute();
-      // Content can move under the bubble without a scroll event (images/fonts loading, accordions opening).
-      poll = window.setInterval(recompute, 400);
-      timers.push(window.setTimeout(recompute, 1500), window.setTimeout(recompute, 4000));
+      sync();
       // The checkout form mounts a moment after hydration.
       timers.push(window.setTimeout(watchAvoid, 1200), window.setTimeout(watchAvoid, 3500));
     };
@@ -262,12 +210,15 @@ export function TawkChat() {
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("focusin", onFocusIn);
       document.removeEventListener("focusout", onFocusOut);
-      window.clearInterval(poll);
+      window.cancelAnimationFrame(raf);
+      raf = 0;
+      window.clearTimeout(idleTimer);
       nav.disconnect();
       timers.splice(0).forEach((t) => window.clearTimeout(t));
       io?.disconnect();
       root.classList.remove("tawk-away");
       away = false;
+      scrollDown = false;
     };
     const onMq = () => {
       stop();
