@@ -32,7 +32,7 @@ def app_icon(d, flat, frac=0.70, rounded=True, size=512, uid="ai"):
             f'<rect width="{size}" height="{size}" rx="{rx:.1f}" fill="{NAVY}"/>'
             f'<g transform="translate({ox:.2f} {oy:.2f}) scale({k:.4f})">{inner}</g></svg>')
 
-def lockup(d, flat=False, word_color=NAVY, divider_color=NAVY, divider=True, uid="lk"):
+def lockup(d, flat=False, word_color=NAVY, divider_color=NAVY, divider=False, uid="lk"):
     H = 100.0; m = 14.0
     gap = 30.0; dw = 2.4; dh = 68.0
     sw = 56.0 / WVB[3]                                   # wordmark scale: viewBox height 31.5 -> 56 units

@@ -479,10 +479,10 @@ footer .w>.foot-card{display:block}
 .nl-cta .nl-status.ok{color:var(--ok)}.nl-cta .nl-status.err{color:#B42318}
 
 /* logo v5c: phi spacing — mark height H, wordmark cap height H/phi^2 (svg height H*0.538), mark-to-word gap H/phi^3 */
-.logo{gap:8.5px}
-.logo svg.k9-mark{height:44px;width:auto}
+.logo{gap:15px}
+.logo svg.k9-mark{height:35px;width:auto}
 .logo .wordmark{height:19.4px;width:auto}
-@media(max-width:640px){.logo{gap:7px}.logo svg.k9-mark{height:36px;width:auto}.logo .wordmark{height:16.2px;width:auto}}
+@media(max-width:640px){.logo{gap:12.5px}.logo svg.k9-mark{height:29px;width:auto}.logo .wordmark{height:16.2px;width:auto}}
 
 /* ================= Pink refresh (preview) ================= */
 :root{--pink-soft:#FDF0F5;--pink-soft-2:#FCE4EE;--pink-line:#F6D3E1;--pink-line-2:#F3C4D7;--shadow-pink:0 14px 34px #C2185B14,0 2px 6px #0B2D5B0A;--shadow-pink-lg:0 24px 54px #C2185B1C,0 3px 8px #0B2D5B0D;
@@ -956,8 +956,6 @@ main:focus{outline:0}
  label:has(>input[type=checkbox]),label.co-check{min-height:44px;align-items:center}
  label.co-check input{margin-top:0}
 }
-/* glossy hex-paw lockup: thin vertical navy divider between mark and wordmark */
-.logo-div{flex:none;width:1.5px;height:28px;border-radius:1px;background:var(--navy);opacity:.9}
-footer .logo-div{background:#fff;opacity:.55}
-@media(max-width:640px){.logo-div{height:22px;margin:0 -1px}}
-@media(max-width:380px){.logo-div{display:none}.logo{gap:6px}.logo svg.k9-mark{height:30px}}
+/* glossy lockup sizing: keep the mark at 35px (desktop) / 29px (mobile) despite the older `.logo svg{width:..}` rules above */
+header .logo svg.k9-mark,footer .logo svg.k9-mark{width:auto;height:35px}
+@media(max-width:640px){header .logo svg.k9-mark,footer .logo svg.k9-mark{width:auto;height:29px}}

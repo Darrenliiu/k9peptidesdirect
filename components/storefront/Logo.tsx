@@ -5,10 +5,11 @@ import { glossBottom, glossTop, markFlat, markGlossy, markTiny, type MarkVariant
 
 /**
  * Glossy hex-paw mark: seven pink hexagon tiles with a navy outline (pad tiles share outlines) and a white gloss crescent.
- * Size ladder: >= 34px glossy; 25-33px flat (same outline, no gloss); <= 24px tiny (heavier outline and gutters).
+ * Size ladder: >= 27px glossy; 25-26px flat (same outline, no gloss); <= 24px tiny (heavier outline and gutters).
+ * Nav mark: 35px desktop, 29px mobile (about 1.6x the wordmark cap height).
  * On dark backgrounds the navy outline merges into a navy surface, so the gutters read as gaps.
  */
-const FLAT_MAX = 33;
+const FLAT_MAX = 26;
 const TINY_MAX = 24;
 
 export function Mark({ size = 34, className, onDark = false }: { size?: number; onDark?: boolean; className?: string }) {
@@ -61,8 +62,7 @@ export function Wordmark({ height = 22, onDark = false }: { height?: number; onD
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <a className="logo" href="/" aria-label={`${BRAND.name} home`}>
-      <Mark size={44} onDark={light} />
-      <span className="logo-div" aria-hidden="true" />
+      <Mark size={35} onDark={light} />
       <Wordmark height={21} onDark={light} />
     </a>
   );
