@@ -15,7 +15,6 @@ os.makedirs(OUT, exist_ok=True)
 WORD_BOLD, WORD_REG = "K9Peptides", "Direct"
 TAGLINE = "PET PEPTIDE SOLUTIONS"
 NAVY, PINK, PINK_DEEP, WHITE = "#0B2D5B", "#F48FB1", "#C2185B", "#FFFFFF"
-TILT = 16  # degrees, clockwise
 
 FONT = "/usr/share/fonts/truetype/sand-box/google/Plus Jakarta Sans/PlusJakartaSans-VariableFont_wght.ttf"
 
@@ -54,26 +53,67 @@ def rot(p, c, deg):
     a = math.radians(deg); x, y = p[0] - c[0], p[1] - c[1]
     return (c[0] + x * math.cos(a) - y * math.sin(a), c[1] + x * math.sin(a) + y * math.cos(a))
 
-# ---- mark geometry (pointy-top hexes): 3-hex pad cluster + 4 hex toes ----
-R, G = 13.0, 3.2
-w = math.sqrt(3) * R
-pad = [(50 - (w + G) / 2, 70), (50 + (w + G) / 2, 70), (50, 70 - (1.5 * R + G * 0.866))]
-toes = [(18.5, 46, 9.2), (33, 22.5, 9.8), (67, 22.5, 9.8), (81.5, 46, 9.2)]
-C = (50, 52)
-shapes = [[rot(p, C, TILT) for p in hexagon(x, y, R)] for x, y in pad] + [[rot(p, C, TILT) for p in hexagon(x, y, r)] for x, y, r in toes]
+# ---- mark geometry v2 (pointy-top hexes): tight paw ----
+# Pad = 3 hexes on the honeycomb lattice (one on top, two below). Four toes sit on the four
+# upper lattice directions around the top pad hex, in a tight arc; the two outer toes are lifted
+# slightly so the arc reads as toes above the pad. Small even gaps, slightly rounded corners.
+Rp, Rt, GAP = 13.0, 10.0, 2.4
+OUTER_LIFT = 5.0
+TILT = 15  # degrees, clockwise
+SW = 2.1   # uniform navy stroke
+RR = 2.6   # hex corner rounding
+
+def geometry():
+    a = math.sqrt(3)
+    Sp = a * Rp + GAP
+    St = a * (Rp + Rt) / 2 + GAP
+    pads = [(0, 0), (-Sp / 2, Sp * a / 2), (Sp / 2, Sp * a / 2)]
+    toes = []
+    for i, (dx, dy) in enumerate([(-1, 0), (-0.5, -a / 2), (0.5, -a / 2), (1, 0)]):
+        toes.append((St * dx, St * dy - (OUTER_LIFT if i in (0, 3) else 0)))
+    C = (0, Rp * 0.5)
+    pads = [rot(p, C, TILT) for p in pads]
+    toes = [rot(p, C, TILT) for p in toes]
+    return pads, toes
+
+PAD_C, TOE_C = geometry()
+shapes = [hexagon(x, y, Rp) for x, y in PAD_C] + [hexagon(x, y, Rt) for x, y in TOE_C]
 xs = [p[0] for s in shapes for p in s]; ys = [p[1] for s in shapes for p in s]
-SW = 3.0
-minx, maxx, miny, maxy = min(xs) - SW, max(xs) + SW, min(ys) - SW, max(ys) + SW
-
-def poly_d(pts, dx=0, dy=0, k=1.0):
-    return "M" + " L".join(f"{(x - minx) * k + dx:.2f} {(y - miny) * k + dy:.2f}" for x, y in pts) + " Z"
-
+minx, maxx, miny, maxy = min(xs) - SW / 2, max(xs) + SW / 2, min(ys) - SW / 2, max(ys) + SW / 2
 MW, MH = maxx - minx, maxy - miny
 
+def rounded_poly(pts, rr):
+    """Polygon path with quadratic rounded corners (rr = corner cut distance)."""
+    n = len(pts); d = []
+    for i in range(n):
+        p = pts[i]; a = pts[i - 1]; b = pts[(i + 1) % n]
+        def toward(q):
+            vx, vy = q[0] - p[0], q[1] - p[1]; L = math.hypot(vx, vy); k = min(rr, L / 2) / L
+            return (p[0] + vx * k, p[1] + vy * k)
+        pa, pb = toward(a), toward(b)
+        d.append(("M" if i == 0 else "L") + f"{pa[0]:.2f} {pa[1]:.2f}")
+        d.append(f"Q{p[0]:.2f} {p[1]:.2f} {pb[0]:.2f} {pb[1]:.2f}")
+    return " ".join(d) + " Z"
+
+def shape_paths(dx=0, dy=0, k=1.0, subset=None):
+    out = []
+    for s in (shapes if subset is None else subset):
+        pts = [((x - minx) * k + dx, (y - miny) * k + dy) for x, y in s]
+        out.append(rounded_poly(pts, RR * k))
+    return out
+
 def mark_group(dx, dy, k, fill=PINK, stroke=NAVY, sw=SW):
-    ds = " ".join(poly_d(s, dx, dy, k) for s in shapes)
+    ds = " ".join(shape_paths(dx, dy, k))
     st = f' stroke="{stroke}" stroke-width="{sw * k:.2f}" stroke-linejoin="round"' if stroke else ""
     return f'<path d="{ds}" fill="{fill}"{st}/>'
+
+# ---- small-size variant: same paw, fill only (no navy stroke) so 16/32px favicons stay crisp ----
+def small_icon(size=512, rounded=True, frac=0.76):
+    k = size * frac / max(MW, MH)
+    dx, dy = (size - MW * k) / 2, (size - MH * k) / 2
+    rr = size * 0.22 if rounded else 0
+    body = f'<rect width="{size}" height="{size}" rx="{rr}" fill="{NAVY}"/>' + mark_group(dx, dy, k, PINK, None)
+    return svg(size, size, body)
 
 def svg(wd, ht, body, bg=None):
     b = f'<rect width="{wd:.0f}" height="{ht:.0f}" fill="{bg}"/>' if bg else ""
@@ -89,17 +129,19 @@ files = {}
 files["mark.svg"] = svg(MW, MH, mark_group(0, 0, 1))
 # horizontal lockups
 def horizontal(tag=True, dark=False):
-    k = 0.62; mw, mh = MW * k, MH * k
-    size = 30; gap = 12; x = mw + gap
+    # v2: compact mark -> scale it up and centre it so its weight balances the wordmark
+    H = 64 if tag else 52
+    k = (60 if tag else 50) / MH; mw, mh = MW * k, MH * k
+    size = 30; gap = 13; x = mw + gap
     txt = WHITE if dark else NAVY
-    wm, adv = wordmark(x, 33 if tag else 40, size, txt)
-    body = mark_group(0, 0, k, PINK, WHITE if dark else NAVY) + wm
+    wm, adv = wordmark(x, 33 if tag else 38, size, txt)
+    body = mark_group(0, (H - mh) / 2, k, PINK, WHITE if dark else NAVY) + wm
     width = x + adv + 2
     if tag:
         body += f'<rect x="{x:.2f}" y="42" width="{adv:.2f}" height="2.2" rx="1.1" fill="{PINK}"/>'
         td, ta = text_path(TAGLINE, 600, 9.6, x, 58, 0.22)
         body += f'<path d="{td}" fill="{PINK if dark else PINK_DEEP}"/>'
-    return svg(max(width, 10), max(mh, 64 if tag else mh), body)
+    return svg(max(width, 10), H, body)
 files["logo-horizontal.svg"] = horizontal(True)
 files["logo-horizontal-notag.svg"] = horizontal(False)
 files["logo-horizontal-reverse.svg"] = horizontal(True, dark=True)
@@ -107,7 +149,7 @@ files["logo-horizontal-reverse.svg"] = horizontal(True, dark=True)
 def stacked():
     size = 34
     _, adv = wordmark(0, 0, size, NAVY)
-    W = adv + 20; k = 1.0; mx = (W - MW * k) / 2
+    W = adv + 20; k = 92 / MH; mx = (W - MW * k) / 2
     body = mark_group(mx, 0, k)
     wm, _ = wordmark(10, MH + 44, size, NAVY)
     body += wm
@@ -129,7 +171,7 @@ files["app-icon-square.svg"] = app_icon(512, False)
 # OG image 1200x630
 def og():
     W, H = 1200, 630
-    k = 2.6; mw, mh = MW * k, MH * k
+    k = 260 / MH; mw, mh = MW * k, MH * k
     body = f'<rect width="{W}" height="{H}" fill="#FFFFFF"/>'
     body += f'<rect x="0" y="0" width="{W}" height="14" fill="{NAVY}"/><rect x="0" y="14" width="{W}" height="6" fill="{PINK}"/>'
     body += mark_group(90, (H - mh) / 2, k)
@@ -149,18 +191,20 @@ for n, s in files.items():
 import cairosvg
 cairosvg.svg2png(bytestring=files["og.svg"].encode(), write_to=os.path.join(ROOT, "public", "images", "og-k9.png"), output_width=1200, output_height=630)
 cairosvg.svg2png(bytestring=files["app-icon.svg"].encode(), write_to=os.path.join(ROOT, "app", "apple-icon.png"), output_width=180, output_height=180)
-cairosvg.svg2png(bytestring=files["app-icon.svg"].encode(), write_to=os.path.join(ROOT, "app", "icon.png"), output_width=32, output_height=32)
+files["app-icon-small.svg"] = small_icon(512, True)
+open(os.path.join(OUT, "app-icon-small.svg"), "w").write(files["app-icon-small.svg"])
+cairosvg.svg2png(bytestring=files["app-icon-small.svg"].encode(), write_to=os.path.join(ROOT, "app", "icon.png"), output_width=32, output_height=32)
 cairosvg.svg2png(bytestring=files["app-icon.svg"].encode(), write_to=os.path.join(OUT, "app-icon-512.png"), output_width=512, output_height=512)
 from PIL import Image
-png = io.BytesIO(cairosvg.svg2png(bytestring=files["app-icon.svg"].encode(), output_width=256, output_height=256))
-Image.open(png).save(os.path.join(ROOT, "app", "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
-open(os.path.join(ROOT, "public", "favicon.svg"), "w").write(files["app-icon.svg"])
+frames = [Image.open(io.BytesIO(cairosvg.svg2png(bytestring=files["app-icon-small.svg"].encode(), output_width=n, output_height=n))).convert("RGBA") for n in (16, 32, 48)]
+frames[-1].save(os.path.join(ROOT, "app", "favicon.ico"), format="ICO", sizes=[(16, 16), (32, 32), (48, 48)], append_images=frames[:-1])
+open(os.path.join(ROOT, "public", "favicon.svg"), "w").write(files["app-icon-small.svg"])
 
 # TS module for inline React logos
 k = 0.62
 ts = {
   "markViewBox": f"0 0 {MW:.2f} {MH:.2f}",
-  "markPath": " ".join(poly_d(s) for s in shapes),
+  "markPath": " ".join(shape_paths()),
   "markStroke": SW,
 }
 def word_only(size=30):

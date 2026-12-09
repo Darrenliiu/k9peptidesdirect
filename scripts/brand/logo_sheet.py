@@ -13,10 +13,14 @@ put(r("logo-horizontal-reverse.svg",h=150),980,100,"HORIZONTAL · REVERSE",bg="#
 put(r("logo-stacked.svg",h=330),80,420,"STACKED")
 put(r("mark.svg",h=220),110,880,"MARK")
 put(r("app-icon.svg",w=260),980,450,"APP ICON")
-for i,s in enumerate([64,32,16]):
-    put(r("app-icon.svg",w=s),1320+i*110,530,"" if i else "FAVICON 64/32/16")
-put(r("logo-horizontal-notag.svg",h=60),1320,700,"HEADER")
+# favicon / small-size variant (fill only, no stroke) at real size + 3x zoom
+for i,s in enumerate([64,48,32,16]):
+    put(r("app-icon-small.svg",w=s),1300+i*110,450,"" if i else "FAVICON 64/48/32/16 · SMALL VARIANT")
+for i,s in enumerate([32,16]):
+    im=r("app-icon-small.svg",w=s).resize((s*3,s*3),Image.NEAREST)
+    put(im,1300+i*130,570,"" if i else "ZOOM 3x (32, 16)")
+put(r("logo-horizontal-notag.svg",h=64),1300,760,"HEADER LOCKUP")
 og=Image.open("public/images/og-k9.png").convert("RGBA").resize((600,315))
 d.rectangle((979,899,1581,1216),outline="#DDE3EC")
 put(og,980,900,"OG IMAGE 1200x630")
-S.save("/workspace/k9-rebrand/b-full/logo-sheet.png"); print("ok")
+S.save("/workspace/k9-rebrand/b-full/logo-sheet-v2.png"); print("ok")
