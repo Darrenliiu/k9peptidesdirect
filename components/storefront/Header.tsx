@@ -278,7 +278,7 @@ export function Header() {
             <a className="btn n cartb" href="/cart" aria-label={count ? `Cart, ${count} items` : "Cart"}>
               <CartIcon />
               <span className="ct">Cart</span>
-              {count > 0 ? <span className="badge">{count}</span> : null}
+              {count > 0 ? <span className="badge" key={count}>{count}</span> : null}
             </a>
             <button className="burger" type="button" aria-label="Menu" aria-expanded={menuOpen} aria-controls="site-nav" onClick={toggleMenu}>
               <span />

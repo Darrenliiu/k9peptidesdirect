@@ -111,3 +111,6 @@ fieldset.co-card{display:flex;flex-direction:column;gap:12px}
 .co-qty{background:var(--pink-soft-2,#FCE4EE);color:#9E1450}
 .co-toggle{background:var(--pink-soft,#FDF0F5);border-color:var(--pink-line,#F6D3E1);color:var(--navy,#0B2D5B)}
 .co-head a,.co-more summary,.co-check a{color:var(--pink-deep,#C2185B)}
+
+/* polish v1: promo button reads as a pill, not a circle */
+.co-promo .co-btn2{min-width:96px;padding:0 20px}

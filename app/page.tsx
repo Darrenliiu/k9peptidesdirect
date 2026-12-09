@@ -49,6 +49,11 @@ export default async function HomePage() {
       <Header />
       <section className="ds-hero">
         <img className="ds-hero-bg" src="/images/lab.webp" alt="Analyst preparing samples in a laboratory" width={1280} height={720} fetchPriority="high" />
+        <svg className="ds-hexfx" viewBox="0 0 240 260" aria-hidden="true" focusable="false">
+          <polygon className="hx hx1" points="60,8 110,37 110,95 60,124 10,95 10,37" />
+          <polygon className="hx hx2" points="150,70 196,96.5 196,149.5 150,176 104,149.5 104,96.5" />
+          <polygon className="hx hx3" points="70,150 98,166 98,198 70,214 42,198 42,166" />
+        </svg>
         <div className="w ds-hero-in">
           <span className="ds-pill"><Mark size={18} />Research use only</span>
           <h1>
@@ -71,6 +76,7 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section className="ds-intro">
       <div className="w">
         <div className="ds-notice">
           <b>Research Use Only</b>
@@ -94,6 +100,7 @@ export default async function HomePage() {
           <span className="btn n">Shop bundles</span>
         </a>
       </div>
+      </section>
 
       <section className="sec">
         <div className="w">
@@ -109,7 +116,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="sec alt ds-tight">
+      <section className="sec alt">
         <div className="w ds-duo">
           <div className="ds-feat">
             <div>
@@ -151,7 +158,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="sec ds-tight">
+      <section className="sec">
         <div className="w">
           <div className="ds-h">
             <h2>Our process</h2>
@@ -185,7 +192,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="sec ds-tight">
+      <section className="sec">
         <div className="w">
           <div className="ds-h">
             <h2>Learn</h2>
@@ -203,7 +210,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="sec alt ds-tight">
+      <section className="sec alt">
         <div className="w">
           <div className="ds-faqbox">
             <div className="ds-h">
