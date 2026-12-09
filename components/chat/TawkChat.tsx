@@ -6,7 +6,7 @@ import { useEffect } from "react";
 const TAWK_SRC = "https://embed.tawk.to/6b1914e5f0ea2143cbfb6312/1k9cvj81b";
 
 /** Phones and small tablets: the bubble sits in the corner of the content, so it gets scroll-aware behaviour there. */
-const MOBILE_QUERY = "(max-width: 767px)";
+const MOBILE_QUERY = "(max-width: 1023px)"; // phones and tablets (the burger-menu layout)
 /** Things the bubble must never sit on top of (checkout: payment tabs, promo code, Place order). */
 const AVOID = ".co-tabs, .co-promo, .co-cta, .co-ack";
 /** Vertical distance (px) from the top/bottom of the page where the bubble is always allowed (footer has matching bottom padding). */
@@ -148,8 +148,6 @@ export function TawkChat() {
     let lastY = window.scrollY;
     let away = false;
     let scrollAway = false;
-    let moving = false;
-    let settleTimer = 0;
     let typing = false;
     let avoidVisible = false;
     let raf = 0;
@@ -162,16 +160,12 @@ export function TawkChat() {
     };
 
     const compute = () => {
-      const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const edgeZone = y < EDGE || y > max - EDGE;
       apply(
         avoidVisible ||
           typing ||
           scrollAway ||
           document.body.classList.contains("nav-open") ||
-          // while the page is moving up the bubble may peek in; once it stops (or at page edges) it must not sit on content
-          ((edgeZone || !moving) && bubbleCoversContent()),
+          bubbleCoversContent(),
       );
     };
 
@@ -181,16 +175,11 @@ export function TawkChat() {
         raf = 0;
         const y = window.scrollY;
         const dy = y - lastY;
-        moving = true;
-        window.clearTimeout(settleTimer);
-        settleTimer = window.setTimeout(() => {
-          moving = false;
-          compute();
-        }, 350);
         if (Math.abs(dy) > 6) {
           lastY = y;
           const max = document.documentElement.scrollHeight - window.innerHeight;
           const edgeZone = y < EDGE || y > max - EDGE;
+          // Hide while scrolling down (reading forward); allow it on the way back up only if it would not cover content.
           scrollAway = dy > 0 && !edgeZone;
         }
         compute();
@@ -251,7 +240,6 @@ export function TawkChat() {
       document.removeEventListener("focusin", onFocusIn);
       document.removeEventListener("focusout", onFocusOut);
       nav.disconnect();
-      window.clearTimeout(settleTimer);
       timers.splice(0).forEach((t) => window.clearTimeout(t));
       io?.disconnect();
       root.classList.remove("tawk-away");

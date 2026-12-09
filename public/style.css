@@ -895,7 +895,7 @@ main:focus{outline:0}
 .foot-disc,.foot-copy,.foot-pay,.nl-blurb{max-width:72ch}
 
 /* Tawk.to chat bubble (64x60, bottom-right, 12px in on phones) */
-@media(max-width:767px){
+@media(max-width:1023px){
  #min-widget{transition:transform .25s ease,opacity .2s ease,visibility 0s linear 0s}
  html.tawk-away #min-widget{transform:translateY(96px)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:transform .25s ease,opacity .2s ease,visibility 0s linear .25s}
  /* the last content on every page clears the bubble (64x60 + 12px offset + safe area) */
