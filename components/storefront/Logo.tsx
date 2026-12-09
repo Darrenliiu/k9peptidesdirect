@@ -61,7 +61,7 @@ export function Wordmark({ height = 22, onDark = false }: { height?: number; onD
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <a className="logo" href="/" aria-label={`${BRAND.name} home`}>
-      <Mark size={36} onDark={light} />
+      <Mark size={44} onDark={light} />
       <span className="logo-div" aria-hidden="true" />
       <Wordmark height={21} onDark={light} />
     </a>

@@ -480,9 +480,9 @@ footer .w>.foot-card{display:block}
 
 /* logo v5c: phi spacing — mark height H, wordmark cap height H/phi^2 (svg height H*0.538), mark-to-word gap H/phi^3 */
 .logo{gap:8.5px}
-.logo svg.k9-mark{height:36px;width:auto}
+.logo svg.k9-mark{height:44px;width:auto}
 .logo .wordmark{height:19.4px;width:auto}
-@media(max-width:640px){.logo{gap:7px}.logo svg.k9-mark{height:30px;width:auto}.logo .wordmark{height:16.2px;width:auto}}
+@media(max-width:640px){.logo{gap:7px}.logo svg.k9-mark{height:36px;width:auto}.logo .wordmark{height:16.2px;width:auto}}
 
 /* ================= Pink refresh (preview) ================= */
 :root{--pink-soft:#FDF0F5;--pink-soft-2:#FCE4EE;--pink-line:#F6D3E1;--pink-line-2:#F3C4D7;--shadow-pink:0 14px 34px #C2185B14,0 2px 6px #0B2D5B0A;--shadow-pink-lg:0 24px 54px #C2185B1C,0 3px 8px #0B2D5B0D;
