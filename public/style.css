@@ -946,3 +946,8 @@ main:focus{outline:0}
 @media(max-width:1023px){
  .nav-chat{background:none;border:0;border-bottom:1px solid var(--line);font:inherit;font-size:18px;text-align:left;cursor:pointer;color:inherit;display:flex;align-items:center}
 }
+@media(max-width:1023px){
+ /* 12px floor for small labels (beats the older, more specific per-component sizes) */
+ .stock,.flag,.mono,.pd-sku,.sku,.pcard .sku,.price small,small,dt,.pd-spec dt,footer .foot-pay,.foot-pay,.crumbs,.crumbs a,.tag,.card .b .tag,.stock i+*{font-size:12px!important}
+ input[type=range]{height:44px;min-height:44px;padding:0}
+}
