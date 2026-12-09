@@ -1,11 +1,17 @@
 import { BRAND } from "@/lib/brand";
-import { markPath, markStroke, markViewBox, wordBold, wordRegular, wordViewBox } from "./logo-paths";
+import { markPath, markPathSmall, markViewBox, markViewBoxSmall, wordBold, wordRegular, wordViewBox } from "./logo-paths";
 
-/** Tilted hex-paw mark: four hex toes over a three-hex pad, navy outline with blush-pink fill. */
-export function Mark({ size = 34, onDark = false, className }: { size?: number; onDark?: boolean; className?: string }) {
+/** v5c hex-paw mark: seven flat blush-pink tiles separated by thin gutters, no outline (15° tilt). */
+const SMALL_MAX = 32; // px: at or below this the mark uses the small-size cut and deep pink on light backgrounds
+
+export function Mark({ size = 34, className, onDark = false }: { size?: number; onDark?: boolean; className?: string }) {
+  const small = size <= SMALL_MAX;
+  const vb = small ? markViewBoxSmall : markViewBox;
+  const [, , w, h] = vb.split(" ").map(Number);
+  const fill = small && !onDark ? BRAND.pinkDeep : BRAND.pink;
   return (
-    <svg className={className} width={size} height={size} viewBox={markViewBox} aria-hidden focusable="false">
-      <path d={markPath} fill={BRAND.pink} stroke={onDark ? "#fff" : BRAND.navy} strokeWidth={markStroke} strokeLinejoin="round" />
+    <svg className={className ? `k9-mark ${className}` : "k9-mark"} width={(size * w) / h} height={size} viewBox={vb} aria-hidden focusable="false">
+      <path d={small ? markPathSmall : markPath} fill={fill} />
     </svg>
   );
 }

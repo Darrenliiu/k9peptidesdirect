@@ -11,3 +11,4 @@ banhelper.py
 tsconfig.tsbuildinfo
 screens/backoffice
 .env*
+__pycache__
