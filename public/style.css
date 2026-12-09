@@ -959,3 +959,65 @@ main:focus{outline:0}
 /* glossy lockup sizing: keep the mark at 35px (desktop) / 29px (mobile) despite the older `.logo svg{width:..}` rules above */
 header .logo svg.k9-mark,footer .logo svg.k9-mark{width:auto;height:35px}
 @media(max-width:640px){header .logo svg.k9-mark,footer .logo svg.k9-mark{width:auto;height:29px}}
+
+/* ================= Responsive polish pass (phones / foldables / tablets) =================
+   Breakpoints used here, nothing else: <=359 (narrow cover screens), <=374, <=639 phones, 640-767 (large phones, folded Duo, Fold inner),
+   768-999 (tablet portrait), >=1000 (landscape tablets / spanned Duo), >=1024 full nav.
+   Spacing uses the existing 4pt scale (--s-1..--s-9) and --gutter-x / --gap / --section-y. */
+
+/* --- header: never clip the wordmark, keep >=14px between wordmark and the account icon --- */
+.logo{min-height:44px}
+@media(max-width:374px){header .hr{gap:4px}}
+@media(max-width:359px){header .logo{gap:9px}header .logo svg.k9-mark{height:24px}header .logo .wordmark{height:14.4px}}
+@media(max-width:339px){header .logo{gap:7px}header .logo svg.k9-mark{height:22px}header .logo .wordmark{height:13px}header .hr{gap:2px}}
+@media(pointer:coarse){
+ .nav-link,.shop-btn{min-height:44px}
+ .ds-h>a,.ds-coa a,.ds-sub a,.blog-pager a{display:inline-flex;align-items:center;min-height:44px}
+ a.tag{min-height:44px}
+ footer .foot-grid a,footer .foot-legal a,footer .foot-pay a{min-height:44px;display:flex;align-items:center}
+}
+/* inline policy links inside the checkout checkboxes: bigger hit area without changing the line box */
+.co-check a{padding:14px 3px;margin:-14px -3px}
+
+/* --- orphan rows: grids with 3 or 4 cards never end on a lone card at tablet widths --- */
+@media(min-width:640px){
+ .ds-h + .grid:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid:not(.shop .grid):has(> :nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1000px){.ds-h + .grid:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 3 step cards / blog cards in a 2-col layout: the last (odd) card spans the row instead of sitting alone */
+@media(min-width:640px) and (max-width:820px){
+ .ds-steps>li:last-child:nth-child(odd),.ds-posts>*:last-child:nth-child(odd){grid-column:1/-1}
+ .ds-steps>li:last-child:nth-child(odd){aspect-ratio:8/3.3}
+}
+/* FAQ: balanced columns, no lone last item */
+.ds-faq{display:block;column-count:2;column-gap:var(--s-6)}
+.ds-faq>*{break-inside:avoid}
+@media(max-width:820px){.ds-faq{column-count:1}}
+
+/* --- product page: image + buy box side by side from 700px, one centred column below --- */
+@media(max-width:699px){.pd>.img.card{width:100%;max-width:520px;margin-inline:auto}}
+@media(min-width:700px) and (max-width:960px){
+ .pd{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s-6);align-items:start}
+ .pd>.img.card{position:sticky;top:88px}
+}
+
+/* --- shop: filters become a sidebar from 768px (accordion below), grid fills the remaining width --- */
+@media(min-width:768px){
+ .shop{grid-template-columns:200px minmax(0,1fr);gap:var(--s-6);align-items:start}
+ .shop .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+ .shop .f{position:sticky;top:96px}
+}
+@media(min-width:641px) and (max-width:767px){
+ .shop{grid-template-columns:1fr}
+ .f{border:1px solid var(--line);border-radius:12px;padding:0 16px}
+ .fsum{pointer-events:auto;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between}
+ .fsum:after{content:'+';font-size:22px}.f[open] .fsum:after{content:'–'}
+ .f label{min-height:44px;display:flex;align-items:center;gap:10px}
+ .shop select{width:100%!important}
+}
+
+/* --- reading width: long text never runs past ~72 characters --- */
+.ds-notice p,.ds-faq details p,.co-small,.co-how p,.co-head p,.blog-count,main .w>p{max-width:72ch}
+.ds-coa p{max-width:60ch}
+@media(pointer:coarse){.co-more summary,.shop .fsum{display:flex;align-items:center;min-height:44px}}
