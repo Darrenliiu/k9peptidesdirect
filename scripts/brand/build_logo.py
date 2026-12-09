@@ -61,7 +61,7 @@ def rot(p, c, deg):
 # Then the whole mark is tilted 15 degrees clockwise (top leans right).
 SPEC = {
     "innerL": (-38, -100, 30), "innerR": (38, -100, 30),
-    "outerL": (-100, -45, 30), "outerR": (100, -45, 30),
+    "outerL": (-80, -42, 30), "outerR": (80, -42, 30),
     "padTop": (0, -30, 44),
     "padBL": (-44, 45, 48), "padBR": (44, 45, 48),
 }
