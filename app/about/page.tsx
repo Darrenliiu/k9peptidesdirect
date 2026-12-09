@@ -12,7 +12,7 @@ const crumbs = [
 export const metadata = pageSeo({
   title: "About Us",
   description:
-    "K9 Peptides Direct supplies research-grade canine peptides with third-party testing, cold-chain shipping, and veterinary-guided use. Learn our lab and testing standards.",
+    "K9 Peptides Direct supplies research-grade canine peptides with third-party testing, cold-chain shipping, and research-use-only sales. Learn our lab and testing standards.",
   path: "/about",
   image: "/images/t2.webp",
 });

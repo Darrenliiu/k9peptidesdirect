@@ -14,7 +14,7 @@ export default function TermsPage() {
     <PolicyPage title="Terms" path="/terms" lede="The rules for using this storefront and requesting research peptides.">
       <h2>Research use</h2>
       <p>
-        Products are sold for research and veterinary-guided use only. They are not intended to
+        Products are sold for research use only. They are not intended to
         diagnose, treat, cure, or prevent disease. Statements have not been evaluated by the FDA.
       </p>
       <h2>Orders</h2>

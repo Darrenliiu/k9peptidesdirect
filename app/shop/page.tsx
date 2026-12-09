@@ -16,7 +16,7 @@ const crumbs = [
 export const metadata: Metadata = pageSeo({
   title: "Shop Canine Peptides",
   description:
-    "Shop research-grade canine peptides and protocol bundles. Lab-verified singles and goal-based packs sold for veterinary-guided research use.",
+    "Shop research-grade canine peptides and protocol bundles. Lab-verified singles and goal-based packs sold for research use.",
   path: "/shop",
   image: "/images/run.webp",
 });
@@ -49,6 +49,8 @@ export default async function ShopPage() {
               image: p.image,
               priceCents: p.priceCents,
               salePriceCents: p.salePriceCents,
+              sku: p.sku,
+              stock: p.stock,
             }))}
             categories={[...CATEGORIES]}
           />

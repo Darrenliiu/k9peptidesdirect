@@ -1,3 +1,4 @@
+import { productImage } from "@/lib/brand";
 import { priceCart, type CartLine } from "@/lib/checkout";
 import { jsonError, originAllowed } from "@/lib/security";
 
@@ -15,7 +16,7 @@ export async function POST(request: Request) {
         name: l.product.name,
         variantName: l.variant?.name,
         unitPriceCents: l.unitPriceCents,
-        image: l.product.image,
+        image: productImage(l.product.image),
       })),
     });
   } catch (error) {

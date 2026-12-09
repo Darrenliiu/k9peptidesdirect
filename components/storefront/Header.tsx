@@ -14,6 +14,14 @@ function cartCount() {
   }
 }
 
+const TICKER = [
+  "Third-party lab tested by ACS Laboratory",
+  "COAs published",
+  "Free cold-pack shipping over $150",
+  "Zelle · Cash App · Venmo · PayPal · Crypto",
+  "For research use only",
+];
+
 function UserIcon() {
   return (
     <svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -114,9 +122,19 @@ export function Header() {
 
   return (
     <>
-      <div className="bar">
-        Free cold-pack shipping $150+
-        <span className="dk"> · Third-party tested · COAs published</span>
+      <div className="bar ds-tick" aria-label="Store highlights">
+        <div className="ds-tick-track">
+          {[0, 1].map((k) => (
+            <span key={k} className="ds-tick-set" aria-hidden={k === 1 ? true : undefined}>
+              {TICKER.map((t) => (
+                <span key={t}>
+                  <i aria-hidden>✓</i>
+                  {t}
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
       </div>
       <header>
         <div className="w">

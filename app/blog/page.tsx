@@ -65,7 +65,7 @@ export default async function BlogIndexPage({
           <p>
             These notes explain chemistry, published research limits, laboratory paperwork, and
             handling. They do not diagnose, treat, cure, or prevent disease. Products are sold for
-            research and veterinary-guided use and have not been evaluated by the FDA. Confirm every
+            research use and have not been evaluated by the FDA. Confirm every
             question with a licensed veterinarian. For charts, see the{" "}
             <a href="/dosing" style={{ color: "var(--blue)" }}>
               research guide

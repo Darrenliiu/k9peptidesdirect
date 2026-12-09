@@ -60,7 +60,7 @@ export default async function CoaLibraryPage({
             <a href="/blog/how-to-read-a-coa" style={{ color: "var(--blue)" }}>
               how to read a COA
             </a>
-            . Products remain for research and veterinary-guided use only.
+            . Products remain for research use only.
           </p>
           <p className="coa-source-note">{ACS_SUPPLIER_NOTE}</p>
 
