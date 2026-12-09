@@ -14,6 +14,32 @@ const EDGE = 140;
 /** Load Tawk on first interaction, or after this long, so it never competes with the page's own load. */
 const IDLE_LOAD_MS = 6000;
 
+/** Elements that count as "content" if the bubble would sit on top of them. */
+const CONTENT_TAGS = new Set([
+  "A", "BUTTON", "INPUT", "SELECT", "TEXTAREA", "IMG", "P", "H1", "H2", "H3", "H4", "H5", "H6", "LI", "SPAN", "LABEL",
+  "SUMMARY", "DT", "DD", "TD", "TH", "SMALL", "STRONG", "EM", "B", "SVG", "VIDEO", "BLOCKQUOTE", "FIGCAPTION",
+]);
+
+/** True when the 64x60 bubble spot (bottom-right, 12px in) currently sits on top of page content. */
+function bubbleCoversContent() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const xs = [w - 12 - 6, w - 12 - 32, w - 12 - 58];
+  const ys = [h - 12 - 6, h - 12 - 30, h - 12 - 54];
+  for (const x of xs) {
+    for (const y of ys) {
+      for (const el of document.elementsFromPoint(x, y)) {
+        if (el.tagName === "IFRAME" || el.closest("#min-widget")) continue;
+        if (el === document.documentElement || el === document.body) break;
+        if (el.classList.contains("ds-hero-bg") || (el.tagName === "IMG" && el.getAttribute("alt") === "")) break;
+        if (CONTENT_TAGS.has(el.tagName.toUpperCase())) return true;
+        break;
+      }
+    }
+  }
+  return false;
+}
+
 type TawkApi = {
   hideWidget?: () => void;
   showWidget?: () => void;
@@ -105,6 +131,7 @@ export function TawkChat() {
     const root = document.documentElement;
     let lastY = window.scrollY;
     let away = false;
+    let scrollAway = false;
     let typing = false;
     let avoidVisible = false;
     let raf = 0;
@@ -116,29 +143,36 @@ export function TawkChat() {
       root.classList.toggle("tawk-away", next);
     };
 
+    const compute = () => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const edgeZone = y < EDGE || y > max - EDGE;
+      apply(
+        avoidVisible ||
+          typing ||
+          scrollAway ||
+          document.body.classList.contains("nav-open") ||
+          (edgeZone && bubbleCoversContent()),
+      );
+    };
+
     const onScroll = () => {
       if (raf) return;
       raf = window.requestAnimationFrame(() => {
         raf = 0;
         const y = window.scrollY;
         const dy = y - lastY;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const edge = y < EDGE || y > max - EDGE;
         if (Math.abs(dy) > 6) {
           lastY = y;
-          if (edge || dy < 0) apply(false);
-          else apply(true);
-        } else if (edge) apply(false);
-        if (avoidVisible || typing || document.body.classList.contains("nav-open")) apply(true);
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const edgeZone = y < EDGE || y > max - EDGE;
+          scrollAway = dy > 0 && !edgeZone;
+        }
+        compute();
       });
     };
 
-    const recompute = () => {
-      const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const edge = y < EDGE || y > max - EDGE;
-      apply(avoidVisible || typing || document.body.classList.contains("nav-open") || (away && !edge));
-    };
+    const recompute = compute;
 
     const isField = (el: EventTarget | null) =>
       el instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && !(el as HTMLInputElement).type?.match(/^(checkbox|radio|hidden|range)$/);
@@ -182,6 +216,8 @@ export function TawkChat() {
       document.addEventListener("focusout", onFocusOut);
       nav.observe(document.body, { attributes: true, attributeFilter: ["class"] });
       watchAvoid();
+      recompute();
+      timers.push(window.setTimeout(recompute, 1500), window.setTimeout(recompute, 4000));
       // The checkout form mounts a moment after hydration.
       timers.push(window.setTimeout(watchAvoid, 1200), window.setTimeout(watchAvoid, 3500));
     };
