@@ -3,6 +3,7 @@ import { Footer } from "@/components/storefront/Footer";
 import { Header } from "@/components/storefront/Header";
 import { JsonLd } from "@/components/storefront/JsonLd";
 import { breadcrumbJsonLd, graphJsonLd, pageSeo } from "@/lib/seo";
+import { banStyle } from "@/lib/img";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -29,7 +30,8 @@ export default function DosingPage() {
     <>
       <JsonLd data={graphJsonLd([breadcrumbJsonLd(crumbs)])} />
       <Header />
-      <section className="ban" style={{ backgroundImage: "url(/images/rehab.webp)" }}>
+      <main id="main" tabIndex={-1}>
+      <section className="ban" style={banStyle("/images/rehab.webp")}>
         <div className="w">
           <h1>Canine peptide research guide</h1>
           <p style={{ fontSize: 18, opacity: 0.9 }}>Weight-based reference, reconstitution and storage.</p>
@@ -100,6 +102,7 @@ export default function DosingPage() {
           </ol>
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

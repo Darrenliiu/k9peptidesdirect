@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/storefront/JsonLd";
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { listProducts } from "@/lib/catalog";
 import { breadcrumbJsonLd, graphJsonLd, pageSeo } from "@/lib/seo";
+import { banStyle } from "@/lib/img";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -26,7 +27,8 @@ export default async function BundlesPage() {
     <>
       <JsonLd data={graphJsonLd([breadcrumbJsonLd(crumbs)])} />
       <Header />
-      <section className="ban" style={{ backgroundImage: "url(/images/goal-joint.webp)" }}>
+      <main id="main" tabIndex={-1}>
+      <section className="ban" style={banStyle("/images/goal-joint.webp")}>
         <div className="w">
           <h1>Protocol bundles</h1>
           <p style={{ fontSize: 18, opacity: 0.9 }}>
@@ -45,6 +47,7 @@ export default async function BundlesPage() {
           </div>
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

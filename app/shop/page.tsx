@@ -7,6 +7,7 @@ import { listProducts } from "@/lib/catalog";
 import { CATEGORIES } from "@/lib/catalog-data";
 import { breadcrumbJsonLd, graphJsonLd, pageSeo } from "@/lib/seo";
 import { ShopFilters } from "./ui";
+import { banStyle } from "@/lib/img";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -27,7 +28,8 @@ export default async function ShopPage() {
     <>
       <JsonLd data={graphJsonLd([breadcrumbJsonLd(crumbs)])} />
       <Header />
-      <section className="ban" style={{ backgroundImage: "url(/images/run.webp)" }}>
+      <main id="main" tabIndex={-1}>
+      <section className="ban" style={banStyle("/images/run.webp")}>
         <div className="w">
           <h1>Shop peptides for dogs</h1>
           <p style={{ fontSize: 18, opacity: 0.9 }}>
@@ -56,6 +58,7 @@ export default async function ShopPage() {
           />
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

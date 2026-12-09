@@ -63,12 +63,12 @@ export function ShopFilters({
           </label>
         ))}
         <h4>Price</h4>
-        <input type="range" />
+        <input type="range" aria-label="Maximum price" />
       </details>
       <div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <span>{shown.length} products</span>
-          <select style={{ width: 200 }} value={sort} onChange={(e) => setSort(e.target.value)}>
+          <select aria-label="Sort products" style={{ width: 200 }} value={sort} onChange={(e) => setSort(e.target.value)}>
             <option value="best">Sort: Best selling</option>
             <option value="low">Price low-high</option>
             <option value="high">Price high-low</option>

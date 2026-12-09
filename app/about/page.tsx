@@ -2,6 +2,7 @@ import { Breadcrumbs } from "@/components/storefront/Breadcrumbs";
 import { Footer } from "@/components/storefront/Footer";
 import { Header } from "@/components/storefront/Header";
 import { JsonLd } from "@/components/storefront/JsonLd";
+import { banStyle, srcSetFor } from "@/lib/img";
 import { breadcrumbJsonLd, graphJsonLd, organizationJsonLd, pageSeo } from "@/lib/seo";
 
 const crumbs = [
@@ -22,7 +23,8 @@ export default function AboutPage() {
     <>
       <JsonLd data={graphJsonLd([organizationJsonLd(), breadcrumbJsonLd(crumbs)])} />
       <Header />
-      <section className="ban" style={{ backgroundImage: "url(/images/t2.webp)" }}>
+      <main id="main" tabIndex={-1}>
+      <section className="ban" style={banStyle("/images/t2.webp")}>
         <div className="w">
           <h1>Built by dog people. Verified by labs.</h1>
           <p style={{ fontSize: 18, opacity: 0.9 }}>
@@ -35,7 +37,7 @@ export default function AboutPage() {
           <Breadcrumbs items={crumbs} />
         </div>
         <div className="w split">
-          <img src="/images/lab.webp" alt="HPLC and mass-spec quality control lab" loading="lazy" width={720} height={480} />
+          <img src="/images/lab.webp" srcSet={srcSetFor("/images/lab.webp")} sizes="(max-width: 820px) calc(100vw - 32px), 540px" decoding="async" alt="HPLC and mass-spec quality control lab" loading="lazy" width={720} height={480} />
           <div>
             <h2>Our standard</h2>
             <p>
@@ -75,7 +77,7 @@ export default function AboutPage() {
               .
             </p>
           </div>
-          <img src="/images/t3.webp" alt="Owner relaxing at home with her dog" loading="lazy" width={720} height={480} />
+          <img src="/images/t3.webp" srcSet={srcSetFor("/images/t3.webp")} sizes="(max-width: 820px) calc(100vw - 32px), 540px" decoding="async" alt="Owner relaxing at home with her dog" loading="lazy" width={720} height={480} />
         </div>
       </section>
       <section className="sec">
@@ -97,6 +99,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

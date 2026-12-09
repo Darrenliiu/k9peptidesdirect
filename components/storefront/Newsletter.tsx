@@ -66,7 +66,7 @@ export function NewsletterForm({
   return (
     <form className="nl-form" action="/api/subscribe" method="post" data-nl={source} noValidate>
       <input type="hidden" name="source" value={source} />
-      <label className="nl-hp">
+      <label className="nl-hp" aria-hidden="true">
         <span>Company</span>
         <input type="text" name="company" tabIndex={-1} autoComplete="off" />
       </label>

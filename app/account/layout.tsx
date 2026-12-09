@@ -14,6 +14,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
   return (
     <>
       <Header />
+      <main id="main" tabIndex={-1}>
       <section className="sec">
         <div className="w pd">
           <aside>
@@ -43,6 +44,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
           <div>{children}</div>
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

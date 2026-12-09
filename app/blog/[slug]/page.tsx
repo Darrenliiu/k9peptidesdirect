@@ -15,6 +15,7 @@ import {
   wordCount,
 } from "@/lib/blog";
 import { Markdown } from "@/lib/markdown";
+import { banStyle, srcSetFor } from "@/lib/img";
 import {
   articleJsonLd,
   breadcrumbJsonLd,
@@ -98,7 +99,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         ])}
       />
       <Header />
-      <section className="ban" style={{ backgroundImage: `url(${article.image})` }}>
+      <main id="main" tabIndex={-1}>
+      <section className="ban" style={banStyle(article.image)}>
         <div className="w">
           <p className="blog-kicker">{article.category}</p>
           <h1>{article.title}</h1>
@@ -185,6 +187,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                 <div className="img">
                   <img
                     src={next.image}
+                    srcSet={srcSetFor(next.image)}
+                    sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1024px) 50vw, 380px"
                     alt={next.imageAlt}
                     loading="lazy"
                     width={480}
@@ -203,6 +207,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           </div>
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

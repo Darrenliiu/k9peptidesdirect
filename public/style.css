@@ -882,3 +882,60 @@ footer::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www
 /* Tawk.to: hide the "We Are Here!" attention-grabber text that curves around the bubble and overlaps text on phones.
    Source setting: Tawk dashboard > Administration > Channels > Chat Widget > Widget Appearance > Advanced. */
 #chat-bubble{display:none!important}
+
+/* ================= Mobile optimisation pass ================= */
+:root{--nav-top:105px}
+html{scroll-padding-top:84px}
+:target{scroll-margin-top:84px}
+main:focus{outline:0}
+/* skip link: first tab stop, visible only on focus */
+.skip-link{position:absolute;left:12px;top:-100px;z-index:100;background:var(--navy);color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;min-height:44px;display:inline-flex;align-items:center;transition:top .15s}
+.skip-link:focus,.skip-link:focus-visible{top:calc(8px + env(safe-area-inset-top,0px));outline:3px solid var(--pink);outline-offset:2px}
+/* long running text stays readable on wide phones / tablets */
+.foot-disc,.foot-copy,.foot-pay,.nl-blurb{max-width:72ch}
+
+/* Tawk.to chat bubble (64x60, bottom-right, 12px in on phones) */
+@media(max-width:767px){
+ #min-widget{transition:transform .25s ease,opacity .2s ease,visibility 0s linear 0s}
+ html.tawk-away #min-widget{transform:translateY(96px)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:transform .25s ease,opacity .2s ease,visibility 0s linear .25s}
+ /* the last content on every page clears the bubble (64x60 + 12px offset + safe area) */
+ footer{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+ .co-wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){#min-widget,html.tawk-away #min-widget{transition:none!important}}
+
+@media(max-width:1023px){
+ /* ---- header + slide-in menu ---- */
+ header>.w{height:64px}
+ nav{top:var(--nav-top,105px);bottom:0;height:auto;visibility:hidden;transition:transform .3s,visibility 0s linear .3s;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+ .nav-open nav{visibility:visible;transition:transform .3s,visibility 0s}
+ .logo{min-height:44px;display:inline-flex;align-items:center}
+ .iconb,.btn.cartb,.burger{min-width:44px}
+ /* ---- tap targets ---- */
+ .crumbs a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;padding:0 6px}
+ .crumbs{align-items:center}
+ .tag{min-height:44px;display:inline-flex;align-items:center}
+ .ds-h>a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+ button:not(.nl-x),[type=submit],[type=button],summary{min-height:44px}
+ .nl-x{min-width:44px;min-height:44px}
+ footer a{min-height:44px}
+ .foot-grid a,.foot-legal a{display:inline-flex;align-items:center;min-height:44px}
+ /* ---- text floors ---- */
+ .stock,.flag,.mono,.pd-sku,.sku,small,dt,.foot-pay,.crumbs,.tag,.card .b .tag{font-size:max(12px,.75rem)}
+ .pd-spec dt{font-size:12px}
+ /* ---- forms: 16px stops iOS zooming on focus ---- */
+ input,select,textarea,.co-card input:not([type=radio]):not([type=checkbox]),.co-card select,.co-card textarea,.co-promo input{font-size:16px;min-height:48px}
+ .co-card label{font-size:14px}
+ .co-check{font-size:15px!important}
+ .co-cta{min-height:56px;font-size:17px}
+ .co-tab{min-height:84px}
+ .co-radio{min-height:56px}
+ .co-more summary{min-height:44px;display:flex;align-items:center}
+ /* ---- safe areas ---- */
+ .w{padding-left:max(clamp(16px,4vw,20px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,20px),env(safe-area-inset-right,0px))}
+ .nl-pop{padding:max(20px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+}
+@media(max-width:820px){
+ /* page-head banners use the smaller generated variant */
+ .ban[style]{background-image:var(--ban-sm)!important}
+}

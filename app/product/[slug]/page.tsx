@@ -7,6 +7,7 @@ import { Header } from "@/components/storefront/Header";
 import { JsonLd } from "@/components/storefront/JsonLd";
 import { Mark } from "@/components/storefront/Logo";
 import { productImage } from "@/lib/brand";
+import { srcSetFor } from "@/lib/img";
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { BUNDLE_INCLUDES } from "@/lib/catalog-data";
 import { getProductBySlug, listProducts, unitPrice } from "@/lib/catalog";
@@ -89,6 +90,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         ])}
       />
       <Header />
+      <main id="main" tabIndex={-1}>
       <section className="sec">
         <div className="w">
           <Breadcrumbs items={crumbs} />
@@ -101,6 +103,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </span>
             <img
               src={productImage(product.image)}
+              srcSet={srcSetFor(productImage(product.image))}
+              sizes="(max-width: 900px) calc(100vw - 32px), 540px"
               alt={`${product.name} — research-grade canine peptide`}
               width={800}
               height={800}
@@ -207,6 +211,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

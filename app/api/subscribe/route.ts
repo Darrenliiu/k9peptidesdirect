@@ -31,7 +31,7 @@ function send(request: NextRequest, status: number, payload: Record<string, unkn
         : "You are on the list. We write when there is a restock, a new product, or a research note worth opening."
       : String(payload.error || "Something went wrong.");
     return new Response(
-      `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | K9 Peptides Direct</title><link rel="stylesheet" href="/style.css"></head><body><section class="sec"><div class="w"><h1>${title}</h1><p>${msg}</p><p><a class="btn n" href="/">Back to home</a></p></div></section></body></html>`,
+      `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | K9 Peptides Direct</title><link rel="stylesheet" href="/style.css?v=${process.env.STYLE_V ?? ""}"></head><body><section class="sec"><div class="w"><h1>${title}</h1><p>${msg}</p><p><a class="btn n" href="/">Back to home</a></p></div></section></body></html>`,
       {
         status,
         headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },

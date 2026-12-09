@@ -11,6 +11,7 @@ export default function NotFound() {
   return (
     <>
       <Header />
+      <main id="main" tabIndex={-1}>
       <section className="sec">
         <div className="w">
           <h1>Page not found</h1>
@@ -31,6 +32,7 @@ export default function NotFound() {
           </p>
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

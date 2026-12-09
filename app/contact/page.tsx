@@ -3,6 +3,7 @@ import { Footer } from "@/components/storefront/Footer";
 import { Header } from "@/components/storefront/Header";
 import { JsonLd } from "@/components/storefront/JsonLd";
 import { breadcrumbJsonLd, graphJsonLd, organizationJsonLd, pageSeo } from "@/lib/seo";
+import { banStyle } from "@/lib/img";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -22,7 +23,8 @@ export default function ContactPage() {
     <>
       <JsonLd data={graphJsonLd([organizationJsonLd(), breadcrumbJsonLd(crumbs)])} />
       <Header />
-      <section className="ban" style={{ backgroundImage: "url(/images/t1.webp)" }}>
+      <main id="main" tabIndex={-1}>
+      <section className="ban" style={banStyle("/images/t1.webp")}>
         <div className="w">
           <h1>Talk to our team</h1>
           <p style={{ fontSize: 18, opacity: 0.9 }}>
@@ -72,6 +74,7 @@ export default function ContactPage() {
           </form>
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

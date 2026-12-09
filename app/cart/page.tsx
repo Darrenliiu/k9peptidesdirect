@@ -10,7 +10,9 @@ export default function CartPage() {
   return (
     <>
       <Header />
+      <main id="main" tabIndex={-1}>
       <CartClient />
+      </main>
       <Footer />
     </>
   );
