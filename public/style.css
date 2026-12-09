@@ -977,7 +977,7 @@ header .logo svg.k9-mark,footer .logo svg.k9-mark{width:auto;height:35px}
  footer .foot-grid a,footer .foot-legal a,footer .foot-pay a{min-height:44px;display:flex;align-items:center}
 }
 /* inline policy links inside the checkout checkboxes: bigger hit area without changing the line box */
-.co-check a{padding:12px 3px;margin:-12px -3px}
+.co-check a{padding:14px 3px;margin:-14px -3px}
 
 /* --- orphan rows: grids with 3 or 4 cards never end on a lone card at tablet widths --- */
 @media(min-width:640px){
@@ -1020,3 +1020,4 @@ header .logo svg.k9-mark,footer .logo svg.k9-mark{width:auto;height:35px}
 /* --- reading width: long text never runs past ~72 characters --- */
 .ds-notice p,.ds-faq details p,.co-small,.co-how p,.co-head p,.blog-count,main .w>p{max-width:72ch}
 .ds-coa p{max-width:60ch}
+@media(pointer:coarse){.co-more summary,.shop .fsum{display:flex;align-items:center;min-height:44px}}
