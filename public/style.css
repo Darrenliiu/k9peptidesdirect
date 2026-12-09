@@ -943,3 +943,6 @@ main:focus{outline:0}
  a.tag{min-height:44px}
  footer a,.foot-grid a{min-width:44px}
 }
+@media(max-width:1023px){
+ .nav-chat{background:none;border:0;border-bottom:1px solid var(--line);font:inherit;font-size:18px;text-align:left;cursor:pointer;color:inherit;display:flex;align-items:center}
+}

@@ -44,6 +44,7 @@ type TawkApi = {
   hideWidget?: () => void;
   showWidget?: () => void;
   onLoad?: () => void;
+  maximize?: () => void;
   customStyle?: {
     visibility?: Record<string, { position?: string; xOffset?: number | string; yOffset?: number | string }>;
   };
@@ -60,10 +61,14 @@ function isAdminPath(pathname: string) {
   return pathname === "/admin" || pathname.startsWith("/admin/");
 }
 
-function injectTawk() {
+function injectTawk(openWhenReady = false) {
   if (document.getElementById("tawk-embed")) return;
   const w = window as Window;
   w.Tawk_API = w.Tawk_API || {};
+  if (openWhenReady) {
+    const api = w.Tawk_API;
+    api.onLoad = () => api.maximize?.();
+  }
   w.Tawk_LoadStart = new Date();
   // Must be set before the embed script runs. Bubble stays bottom-right, 12px in from the edges on phones.
   w.Tawk_API.customStyle = {
@@ -119,6 +124,17 @@ export function TawkChat() {
     };
   }, [hidden]);
 
+  // "Chat with us" in the mobile menu: load Tawk if it has not loaded yet, then open the chat window.
+  useEffect(() => {
+    if (hidden) return;
+    const open = () => {
+      if (document.getElementById("tawk-embed")) window.Tawk_API?.maximize?.();
+      else injectTawk(true);
+    };
+    window.addEventListener("k9-open-chat", open);
+    return () => window.removeEventListener("k9-open-chat", open);
+  }, [hidden]);
+
   // Client-side navigation between the storefront and /admin after the widget has loaded.
   useEffect(() => {
     if (hidden) window.Tawk_API?.hideWidget?.();
@@ -132,6 +148,8 @@ export function TawkChat() {
     let lastY = window.scrollY;
     let away = false;
     let scrollAway = false;
+    let moving = false;
+    let settleTimer = 0;
     let typing = false;
     let avoidVisible = false;
     let raf = 0;
@@ -152,7 +170,8 @@ export function TawkChat() {
           typing ||
           scrollAway ||
           document.body.classList.contains("nav-open") ||
-          (edgeZone && bubbleCoversContent()),
+          // while the page is moving up the bubble may peek in; once it stops (or at page edges) it must not sit on content
+          ((edgeZone || !moving) && bubbleCoversContent()),
       );
     };
 
@@ -162,6 +181,12 @@ export function TawkChat() {
         raf = 0;
         const y = window.scrollY;
         const dy = y - lastY;
+        moving = true;
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(() => {
+          moving = false;
+          compute();
+        }, 350);
         if (Math.abs(dy) > 6) {
           lastY = y;
           const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -226,6 +251,7 @@ export function TawkChat() {
       document.removeEventListener("focusin", onFocusIn);
       document.removeEventListener("focusout", onFocusOut);
       nav.disconnect();
+      window.clearTimeout(settleTimer);
       timers.splice(0).forEach((t) => window.clearTimeout(t));
       io?.disconnect();
       root.classList.remove("tawk-away");

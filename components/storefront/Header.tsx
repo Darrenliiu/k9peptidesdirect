@@ -288,6 +288,17 @@ export function Header() {
               <a className="nav-link" href="/account">
                 Account
               </a>
+              <button
+                className="nav-link nav-chat"
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setMobileShop(false);
+                  window.dispatchEvent(new Event("k9-open-chat"));
+                }}
+              >
+                Chat with us
+              </button>
             </div>
           </nav>
           <div className="hr">
