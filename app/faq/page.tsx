@@ -3,6 +3,7 @@ import { Footer } from "@/components/storefront/Footer";
 import { Header } from "@/components/storefront/Header";
 import { JsonLd } from "@/components/storefront/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, graphJsonLd, pageSeo } from "@/lib/seo";
+import { banStyle } from "@/lib/img";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -49,7 +50,8 @@ export default function FaqPage() {
     <>
       <JsonLd data={graphJsonLd([breadcrumbJsonLd(crumbs), faqJsonLd(QA)])} />
       <Header />
-      <section className="ban" style={{ backgroundImage: "url(/images/goal-senior.webp)" }}>
+      <main id="main" tabIndex={-1}>
+      <section className="ban" style={banStyle("/images/goal-senior.webp")}>
         <div className="w">
           <h1>Frequently asked questions</h1>
           <p style={{ fontSize: 18, opacity: 0.9 }}>
@@ -95,6 +97,7 @@ export default function FaqPage() {
           ))}
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

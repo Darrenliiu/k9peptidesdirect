@@ -6,6 +6,7 @@ import { NewsletterForm } from "@/components/storefront/Newsletter";
 import { listProducts } from "@/lib/catalog";
 import { ACS_SUPPLIER_NOTE, listPublishedCoas, publicCoaPath } from "@/lib/coas";
 import { breadcrumbJsonLd, graphJsonLd, pageSeo } from "@/lib/seo";
+import { banStyle } from "@/lib/img";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -44,7 +45,8 @@ export default async function CoaLibraryPage({
     <>
       <JsonLd data={graphJsonLd([breadcrumbJsonLd(crumbs)])} />
       <Header />
-      <section className="ban" style={{ backgroundImage: "url(/images/lab.webp)" }}>
+      <main id="main" tabIndex={-1}>
+      <section className="ban" style={banStyle("/images/lab.webp")}>
         <div className="w">
           <h1>Certificates of Analysis</h1>
           <p style={{ fontSize: 18, opacity: 0.9 }}>
@@ -172,6 +174,7 @@ export default async function CoaLibraryPage({
           )}
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

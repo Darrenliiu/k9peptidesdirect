@@ -66,6 +66,25 @@ export function Header() {
 
   useEffect(() => {
     document.body.classList.toggle("nav-open", menuOpen);
+    if (!menuOpen) return;
+    // Anchor the slide-in menu to the real bottom edge of the sticky header (the ticker scrolls away, so it is not a fixed 105px).
+    const header = document.querySelector("header");
+    const place = () => {
+      if (header) document.documentElement.style.setProperty("--nav-top", `${Math.max(0, Math.round(header.getBoundingClientRect().bottom))}px`);
+    };
+    place();
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onDesktop = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    window.addEventListener("resize", place);
+    window.addEventListener("orientationchange", place);
+    desktop.addEventListener("change", onDesktop);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("orientationchange", place);
+      desktop.removeEventListener("change", onDesktop);
+    };
   }, [menuOpen]);
 
   function clearClose() {
@@ -195,7 +214,7 @@ export function Header() {
                     </ul>
                   </div>
                   <a className="mega-feature" href="/shop">
-                    <img src={MEGA_FEATURE.image} alt={MEGA_FEATURE.alt} width={480} height={320} />
+                    <img src={MEGA_FEATURE.image} alt={MEGA_FEATURE.alt} width={480} height={320} loading="lazy" decoding="async" />
                     <span>
                       <strong>{MEGA_FEATURE.title}</strong>
                       {MEGA_FEATURE.text}
@@ -269,6 +288,17 @@ export function Header() {
               <a className="nav-link" href="/account">
                 Account
               </a>
+              <button
+                className="nav-link nav-chat"
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setMobileShop(false);
+                  window.dispatchEvent(new Event("k9-open-chat"));
+                }}
+              >
+                Chat with us
+              </button>
             </div>
           </nav>
           <div className="hr">

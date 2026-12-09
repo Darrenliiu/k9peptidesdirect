@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/storefront/ProductCard";
 import { featuredProducts, listProducts } from "@/lib/catalog";
 import { Mark } from "@/components/storefront/Logo";
 import { LAB_LINE, productImage } from "@/lib/brand";
+import { srcSetFor } from "@/lib/img";
 import { listArticles } from "@/lib/blog";
 import { formatMoney, displayPrice } from "@/lib/money";
 import { ensureReady } from "@/lib/ensure";
@@ -47,6 +48,7 @@ export default async function HomePage() {
       <link rel="preload" as="image" href="/images/hero-k9-3.webp" fetchPriority="high" />
       <JsonLd data={graphJsonLd([organizationJsonLd(), websiteJsonLd()])} />
       <Header />
+      <main id="main" tabIndex={-1}>
       <section className="ds-hero">
         <img className="ds-hero-bg" src="/images/hero-k9-3.webp" alt="Border Collie on a coastal path at sunrise" width={1152} height={864} fetchPriority="high" decoding="async" />
         <svg className="ds-hexfx" viewBox="0 0 240 260" aria-hidden="true" focusable="false">
@@ -88,7 +90,7 @@ export default async function HomePage() {
         <a className="ds-promo" href="/bundles">
           <span className="ds-promo-img">
             {bundles.slice(0, 2).map((b) => (
-              <img key={b.id} src={productImage(b.image)} alt="" width={120} height={120} loading="lazy" />
+              <img key={b.id} src={productImage(b.image)} srcSet={srcSetFor(productImage(b.image))} sizes="120px" alt="" width={120} height={120} loading="lazy" decoding="async" />
             ))}
           </span>
           <span className="ds-promo-c">
@@ -153,7 +155,7 @@ export default async function HomePage() {
               </p>
               <a className="btn pink" href="/dosing">Research guide</a>
             </div>
-            <img src="/images/nad.webp" alt="NAD+ vial" width={400} height={400} loading="lazy" />
+            <img src="/images/nad.webp" srcSet={srcSetFor("/images/nad.webp")} sizes="(max-width: 900px) 50vw, 400px" alt="NAD+ vial" width={400} height={400} loading="lazy" decoding="async" />
           </div>
         </div>
       </section>
@@ -166,7 +168,7 @@ export default async function HomePage() {
           <ol className="ds-steps">
             {STEPS.map((s) => (
               <li key={s.n}>
-                <img className={s.vial ? "vial" : ""} src={s.i} alt="" width={640} height={480} loading="lazy" />
+                <img className={s.vial ? "vial" : ""} src={s.i} srcSet={srcSetFor(s.i)} sizes="(max-width: 900px) calc(100vw - 32px), 380px" alt="" width={640} height={480} loading="lazy" decoding="async" />
                 <div>
                   <span className="mono">STEP {s.n}</span>
                   <h3>{s.t}</h3>
@@ -201,7 +203,7 @@ export default async function HomePage() {
           <div className="ds-posts">
             {articles.map((a) => (
               <a key={a.slug} href={`/blog/${a.slug}`} className="ds-post">
-                <img src={a.image} alt={a.imageAlt} width={640} height={400} loading="lazy" />
+                <img src={a.image} srcSet={srcSetFor(a.image)} sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1024px) 50vw, 380px" alt={a.imageAlt} width={640} height={400} loading="lazy" decoding="async" />
                 <span className="mono">{a.category.toUpperCase()}</span>
                 <h3>{a.title}</h3>
               </a>
@@ -240,6 +242,7 @@ export default async function HomePage() {
         </div>
       </section>
       <NewsletterCta />
+      </main>
       <Footer />
     </>
   );

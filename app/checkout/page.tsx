@@ -24,6 +24,7 @@ export default async function CheckoutPage({
     <>
       <BeginCheckoutEvent />
       <Header />
+      <main id="main" tabIndex={-1}>
       <section className="co-wrap">
         <div className="w">
           <div className="co-head">
@@ -45,6 +46,7 @@ export default async function CheckoutPage({
           <CheckoutForm email={session?.user.email ?? ""} payNow={payNow} />
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

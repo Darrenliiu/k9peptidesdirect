@@ -1,4 +1,5 @@
 import { productImage } from "@/lib/brand";
+import { srcSetFor } from "@/lib/img";
 import { displayPrice, formatMoney } from "@/lib/money";
 
 type CardProduct = {
@@ -29,6 +30,8 @@ export function ProductCard({ product }: { product: CardProduct }) {
         {bundle ? <span className="flag">Bundle</span> : null}
         <img
           src={productImage(product.image)}
+          srcSet={srcSetFor(productImage(product.image))}
+          sizes="(max-width: 600px) 50vw, (max-width: 1024px) 33vw, 300px"
           alt={`${product.name} — ${product.category}`}
           loading="lazy"
           width={480}

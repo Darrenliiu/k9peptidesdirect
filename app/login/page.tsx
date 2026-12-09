@@ -21,6 +21,7 @@ export default async function LoginPage({
   return (
     <>
       <Header />
+      <main id="main" tabIndex={-1}>
       <section className="sec">
         <div className="w" style={{ maxWidth: 520 }}>
           <h1>{mode === "register" ? "Create account" : "Sign in"}</h1>
@@ -28,6 +29,7 @@ export default async function LoginPage({
           <AuthForm mode={mode === "register" ? "register" : "login"} next={next} />
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

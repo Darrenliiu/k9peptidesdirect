@@ -9,6 +9,7 @@ import {
   listTags,
   paginateArticles,
 } from "@/lib/blog";
+import { banStyle, srcSetFor } from "@/lib/img";
 import { breadcrumbJsonLd, graphJsonLd, pageSeo } from "@/lib/seo";
 
 const crumbs = [
@@ -51,7 +52,8 @@ export default async function BlogIndexPage({
     <>
       <JsonLd data={graphJsonLd([breadcrumbJsonLd(crumbs)])} />
       <Header />
-      <section className="ban" style={{ backgroundImage: "url(/images/lab.webp)" }}>
+      <main id="main" tabIndex={-1}>
+      <section className="ban" style={banStyle("/images/lab.webp")}>
         <div className="w">
           <h1>Journal</h1>
           <p style={{ fontSize: 18, opacity: 0.9 }}>
@@ -132,6 +134,8 @@ export default async function BlogIndexPage({
                   <div className="img">
                     <img
                       src={article.image}
+                      srcSet={srcSetFor(article.image)}
+                      sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1024px) 50vw, 380px"
                       alt={article.imageAlt}
                       loading="lazy"
                       width={480}
@@ -172,6 +176,7 @@ export default async function BlogIndexPage({
           ) : null}
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

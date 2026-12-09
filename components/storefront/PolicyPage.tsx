@@ -4,6 +4,7 @@ import { Header } from "@/components/storefront/Header";
 import { JsonLd } from "@/components/storefront/JsonLd";
 import { breadcrumbJsonLd, graphJsonLd } from "@/lib/seo";
 import type { ReactNode } from "react";
+import { banStyle } from "@/lib/img";
 
 export function PolicyPage({
   title,
@@ -24,7 +25,8 @@ export function PolicyPage({
     <>
       <JsonLd data={graphJsonLd([breadcrumbJsonLd(crumbs)])} />
       <Header />
-      <section className="ban" style={{ backgroundImage: "url(/images/lab.webp)" }}>
+      <main id="main" tabIndex={-1}>
+      <section className="ban" style={banStyle("/images/lab.webp")}>
         <div className="w">
           <h1>{title}</h1>
           <p style={{ fontSize: 18, opacity: 0.9 }}>{lede}</p>
@@ -40,6 +42,7 @@ export function PolicyPage({
           {children}
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

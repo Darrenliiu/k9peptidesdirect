@@ -20,6 +20,7 @@ export default async function SuccessPage({
     return (
       <>
         <Header />
+        <main id="main" tabIndex={-1}>
         <section className="sec">
           <div className="w">
             <PaymentStatus
@@ -40,6 +41,7 @@ export default async function SuccessPage({
             </p>
           </div>
         </section>
+        </main>
         <Footer />
       </>
     );
@@ -47,6 +49,7 @@ export default async function SuccessPage({
   return (
     <>
       <Header />
+      <main id="main" tabIndex={-1}>
       <section className="sec">
         <div className="w">
           <h1>Request received</h1>
@@ -65,6 +68,7 @@ export default async function SuccessPage({
           </p>
         </div>
       </section>
+      </main>
       <Footer />
     </>
   );

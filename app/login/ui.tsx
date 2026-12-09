@@ -54,7 +54,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "register"; next?: st
           type="button"
           className="btn n"
           onClick={() => setIsRegister((v) => !v)}
-          style={{ minHeight: 40, padding: "0 16px" }}
+          style={{ minHeight: 44, padding: "0 16px" }}
         >
           {isRegister ? "Sign in" : "Register"}
         </button>
