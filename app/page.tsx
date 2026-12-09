@@ -109,7 +109,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="sec ds-tight">
+      <section className="sec alt ds-tight">
         <div className="w ds-duo">
           <div className="ds-feat">
             <div>
@@ -171,7 +171,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="sec">
+      <section className="sec alt">
         <div className="w">
           <div className="ds-h">
             <h2>Bundles</h2>
@@ -203,7 +203,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="sec ds-tight">
+      <section className="sec alt ds-tight">
         <div className="w">
           <div className="ds-faqbox">
             <div className="ds-h">
