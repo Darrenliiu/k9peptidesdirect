@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { TawkChat } from "@/components/chat/TawkChat";
 import { Reveal } from "@/components/storefront/Reveal";
 import { DEFAULT_DESCRIPTION, DEFAULT_OG, SITE_NAME, SITE_URL, absUrl } from "@/lib/seo";
 
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Reveal />
         <GoogleAnalytics />
+        <TawkChat />
       </body>
     </html>
   );

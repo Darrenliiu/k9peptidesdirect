@@ -873,3 +873,12 @@ footer::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 25%),linear-gradient(180deg,transparent 0%,#000 15%);mask-image:linear-gradient(90deg,transparent 0%,#000 25%),linear-gradient(180deg,transparent 0%,#000 15%);
   -webkit-mask-composite:source-in;mask-composite:intersect}
 }
+
+/* Tawk.to: hide the automatic "Hi! How can we help?" greeting preview card.
+   Its iframe is 350x252 on phones and covers/blocks taps on page content (COA library button, product cards, footer).
+   The chat bubble itself stays; tapping it opens the chat. To turn the greeting off at the source instead:
+   Tawk dashboard > Administration > Settings > Triggers. */
+#message-preview{display:none!important}
+/* Tawk.to: hide the "We Are Here!" attention-grabber text that curves around the bubble and overlaps text on phones.
+   Source setting: Tawk dashboard > Administration > Channels > Chat Widget > Widget Appearance > Advanced. */
+#chat-bubble{display:none!important}
