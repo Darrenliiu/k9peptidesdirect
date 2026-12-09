@@ -559,3 +559,7 @@ footer .logo .wordmark path{fill:#fff}
 footer .nl-form input{background:#ffffff14;border-color:#ffffff40;color:#fff}
 footer .nl-form input::placeholder{color:#B9C5DA}
 footer .nl-form .btn{background:var(--pink);color:var(--navy)}
+/* form controls + newsletter join: pink accents, no default browser blue */
+input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--pink-deep)}
+.nl-cta .nl-form .btn,.nl-row .btn,.nl-form button{background:var(--pink);color:var(--navy)}
+.nl-cta .nl-form .btn:hover,.nl-row .btn:hover,.nl-form button:hover{background:#F7A6C2}
