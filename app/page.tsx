@@ -44,11 +44,11 @@ export default async function HomePage() {
 
   return (
     <>
-      <link rel="preload" as="image" href="/images/hero-k9-1.webp" fetchPriority="high" />
+      <link rel="preload" as="image" href="/images/hero-k9-3.webp" fetchPriority="high" />
       <JsonLd data={graphJsonLd([organizationJsonLd(), websiteJsonLd()])} />
       <Header />
       <section className="ds-hero">
-        <img className="ds-hero-bg" src="/images/hero-k9-1.webp" alt="German Shepherd running through a misty meadow at sunrise" width={1152} height={864} fetchPriority="high" decoding="async" />
+        <img className="ds-hero-bg" src="/images/hero-k9-3.webp" alt="Border Collie on a coastal path at sunrise" width={1152} height={864} fetchPriority="high" decoding="async" />
         <svg className="ds-hexfx" viewBox="0 0 240 260" aria-hidden="true" focusable="false">
           <polygon className="hx hx1" points="60,8 110,37 110,95 60,124 10,95 10,37" />
           <polygon className="hx hx2" points="150,70 196,96.5 196,149.5 150,176 104,149.5 104,96.5" />
