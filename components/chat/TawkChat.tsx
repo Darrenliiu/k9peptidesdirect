@@ -20,6 +20,18 @@ const CONTENT_TAGS = new Set([
   "SUMMARY", "DT", "DD", "TD", "TH", "SMALL", "STRONG", "EM", "B", "SVG", "VIDEO", "BLOCKQUOTE", "FIGCAPTION",
 ]);
 
+function hasDirectText(el: Element) {
+  return Array.from(el.childNodes).some((n) => n.nodeType === 3 && (n.textContent || "").trim().length > 1);
+}
+function isInteractive(el: Element) {
+  return el.hasAttribute("href") || el.getAttribute("role") === "button" || el.hasAttribute("onclick");
+}
+/** A layout box that paints a photo or gradient background (cards, banners, tiles). */
+function isMediaBox(el: Element) {
+  const bg = getComputedStyle(el).backgroundImage;
+  return bg !== "none" && /url\(|gradient\(/.test(bg) && !el.matches(".sec, .alt, .w, .ds-hero, body, main") && el.getBoundingClientRect().width > 40 && el.getBoundingClientRect().width < window.innerWidth * 0.98;
+}
+
 /** True when the 64x60 bubble spot (bottom-right, 12px in) currently sits on top of page content. */
 function bubbleCoversContent() {
   const w = window.innerWidth;
@@ -31,9 +43,9 @@ function bubbleCoversContent() {
       for (const el of document.elementsFromPoint(x, y)) {
         if (el.tagName === "IFRAME" || el.closest("#min-widget")) continue;
         if (el === document.documentElement || el === document.body) break;
-        if (el.classList.contains("ds-hero-bg") || (el.tagName === "IMG" && el.getAttribute("alt") === "")) break;
-        if (CONTENT_TAGS.has(el.tagName.toUpperCase())) return true;
-        break;
+        if (el.classList.contains("ds-hero-bg") || (el.tagName === "IMG" && el.getAttribute("alt") === "")) continue;
+        if (CONTENT_TAGS.has(el.tagName.toUpperCase()) || hasDirectText(el) || isInteractive(el) || isMediaBox(el)) return true;
+        // plain layout wrappers (div/section ...): keep looking underneath
       }
     }
   }
