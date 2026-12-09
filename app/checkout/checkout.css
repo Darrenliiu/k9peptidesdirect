@@ -3,7 +3,7 @@
 .co-head p{margin:0 0 18px;color:#5B6478;font-size:15px}
 .co-head a{color:var(--blue,#0B2D5B);font-weight:600}
 .co-banner{background:#fff7e6;border:1px solid #f5d48a;border-radius:10px;padding:10px 14px;font-size:14px;margin:0 0 16px}
-.co-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.co-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,34vw,380px);gap:24px;align-items:start}
 .co-main{display:flex;flex-direction:column;gap:16px;min-width:0}
 .co-card{background:#fff;border:1px solid var(--line,#E3E7EF);border-radius:14px;padding:20px;margin:0;min-width:0}
 fieldset.co-card{display:flex;flex-direction:column;gap:12px}
@@ -64,6 +64,10 @@ fieldset.co-card{display:flex;flex-direction:column;gap:12px}
 @media (max-width:560px){
   .co-head h1{font-size:26px}
   .co-row,.co-row3{grid-template-columns:1fr}
+  .co-card{padding:16px}
+}
+/* 5 payment tabs fit in one row down to 480px; below that they wrap 3 + 2 */
+@media (max-width:479px){
   .co-tabs{grid-template-columns:repeat(3,1fr)}
   .co-card{padding:16px}
 }
@@ -114,3 +118,6 @@ fieldset.co-card{display:flex;flex-direction:column;gap:12px}
 
 /* polish v1: promo button reads as a pill, not a circle */
 .co-promo .co-btn2{min-width:96px;padding:0 20px}
+
+/* anchor/focus scrolling keeps the sticky header (65-73px) off the top of each step and the payment tabs */
+.co-card,.co-tabs,.co-radio,.co-cta,.co-mobile-sum{scroll-margin-top:88px}

@@ -21,12 +21,17 @@ const TARGETS = [
 
 export function Reveal() {
   useEffect(() => {
-    if (innerWidth < 641) {
+    // Shop filters: accordion below 768px (closed by default), always-open sidebar from 768px up. Follows rotation / fold changes.
+    const filterMq = matchMedia("(min-width: 768px)");
+    const syncFilters = () => {
       document.querySelectorAll("details.f").forEach((d) => {
-        (d as HTMLDetailsElement).open = false;
+        (d as HTMLDetailsElement).open = filterMq.matches;
       });
-    }
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    };
+    if (!filterMq.matches) syncFilters();
+    filterMq.addEventListener("change", syncFilters);
+    const stopFilters = () => filterMq.removeEventListener("change", syncFilters);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return stopFilters;
     const o = new IntersectionObserver(
       (entries) =>
         entries.forEach((x) => {
@@ -45,7 +50,10 @@ export function Reveal() {
       el.classList.add("rv");
       o.observe(el);
     });
-    return () => o.disconnect();
+    return () => {
+      o.disconnect();
+      stopFilters();
+    };
   }, []);
   return null;
 }
