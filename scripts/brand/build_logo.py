@@ -53,31 +53,24 @@ def rot(p, c, deg):
     a = math.radians(deg); x, y = p[0] - c[0], p[1] - c[1]
     return (c[0] + x * math.cos(a) - y * math.sin(a), c[1] + x * math.sin(a) + y * math.cos(a))
 
-# ---- mark geometry v2 (pointy-top hexes): tight paw ----
-# Pad = 3 hexes on the honeycomb lattice (one on top, two below). Four toes sit on the four
-# upper lattice directions around the top pad hex, in a tight arc; the two outer toes are lifted
-# slightly so the arc reads as toes above the pad. Small even gaps, slightly rounded corners.
-Rp, Rt, GAP = 13.0, 10.0, 2.4
-OUTER_LIFT = 5.0
-TILT = 15  # degrees, clockwise
-SW = 2.1   # uniform navy stroke
-RR = 2.6   # hex corner rounding
+# ---- mark geometry v3: Darren's reference layout ----
+# Seven pointy-top hexes (vertex at top and bottom), before tilt, centre (0,0), y down, r = circumradius:
+#   inner toes  (-38,-100) and (38,-100), r 30      outer toes (-100,-45) and (100,-45), r 30
+#   pad top     (0,-30), r 44                       pad bottom (-44,45) and (44,45), r 48
+# Four separated toes arc over a tight three-hex pad; toes never touch anything.
+# Then the whole mark is tilted 15 degrees clockwise (top leans right).
+SPEC = {
+    "innerL": (-38, -100, 30), "innerR": (38, -100, 30),
+    "outerL": (-100, -45, 30), "outerR": (100, -45, 30),
+    "padTop": (0, -30, 44),
+    "padBL": (-44, 45, 48), "padBR": (44, 45, 48),
+}
+TILT = 15                      # degrees, clockwise
+TOE_W = math.sqrt(3) * 30      # toe width across flats
+SW = 0.06 * TOE_W              # uniform navy stroke ~6% of a toe's width
+RR = 0.16 * 30                 # corner rounding (relative to toe r)
 
-def geometry():
-    a = math.sqrt(3)
-    Sp = a * Rp + GAP
-    St = a * (Rp + Rt) / 2 + GAP
-    pads = [(0, 0), (-Sp / 2, Sp * a / 2), (Sp / 2, Sp * a / 2)]
-    toes = []
-    for i, (dx, dy) in enumerate([(-1, 0), (-0.5, -a / 2), (0.5, -a / 2), (1, 0)]):
-        toes.append((St * dx, St * dy - (OUTER_LIFT if i in (0, 3) else 0)))
-    C = (0, Rp * 0.5)
-    pads = [rot(p, C, TILT) for p in pads]
-    toes = [rot(p, C, TILT) for p in toes]
-    return pads, toes
-
-PAD_C, TOE_C = geometry()
-shapes = [hexagon(x, y, Rp) for x, y in PAD_C] + [hexagon(x, y, Rt) for x, y in TOE_C]
+shapes = [[rot(p, (0, 0), TILT) for p in hexagon(x, y, r)] for x, y, r in SPEC.values()]
 xs = [p[0] for s in shapes for p in s]; ys = [p[1] for s in shapes for p in s]
 minx, maxx, miny, maxy = min(xs) - SW / 2, max(xs) + SW / 2, min(ys) - SW / 2, max(ys) + SW / 2
 MW, MH = maxx - minx, maxy - miny
@@ -150,21 +143,22 @@ def stacked():
     size = 34
     _, adv = wordmark(0, 0, size, NAVY)
     W = adv + 20; k = 92 / MH; mx = (W - MW * k) / 2
+    mkh = MH * k  # drawn mark height (v3 fix: text used to be placed from the unscaled MH)
     body = mark_group(mx, 0, k)
-    wm, _ = wordmark(10, MH + 44, size, NAVY)
+    wm, _ = wordmark(10, mkh + 44, size, NAVY)
     body += wm
-    body += f'<rect x="{W/2-60:.2f}" y="{MH+58:.2f}" width="120" height="2.4" rx="1.2" fill="{PINK}"/>'
+    body += f'<rect x="{W/2-60:.2f}" y="{mkh+58:.2f}" width="120" height="2.4" rx="1.2" fill="{PINK}"/>'
     td, ta = text_path(TAGLINE, 600, 11, 0, 0, 0.22)
-    td, _ = text_path(TAGLINE, 600, 11, (W - ta) / 2, MH + 80, 0.22)
+    td, _ = text_path(TAGLINE, 600, 11, (W - ta) / 2, mkh + 80, 0.22)
     body += f'<path d="{td}" fill="{PINK_DEEP}"/>'
-    return svg(W, MH + 90, body)
+    return svg(W, mkh + 90, body)
 files["logo-stacked.svg"] = stacked()
 # app icon (navy rounded square)
 def app_icon(size=512, rounded=True):
     k = size * 0.74 / max(MW, MH)
     dx, dy = (size - MW * k) / 2, (size - MH * k) / 2 + size * 0.01
     rr = size * 0.22 if rounded else 0
-    body = f'<rect width="{size}" height="{size}" rx="{rr}" fill="{NAVY}"/>' + mark_group(dx, dy, k, PINK, NAVY, SW * 0.9)
+    body = f'<rect width="{size}" height="{size}" rx="{rr}" fill="{NAVY}"/>' + mark_group(dx, dy, k, PINK, None)
     return svg(size, size, body)
 files["app-icon.svg"] = app_icon(512, True)
 files["app-icon-square.svg"] = app_icon(512, False)
