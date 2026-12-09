@@ -34,18 +34,26 @@ function isMediaBox(el: Element) {
 
 /** True when the 64x60 bubble spot (bottom-right, 12px in) currently sits on top of page content. */
 function bubbleCoversContent() {
+  // Use the real position of the bubble (Tawk moves its container around with transforms), not an assumed corner offset.
+  const frame = document.querySelector<HTMLElement>("#min-widget iframe");
+  if (!frame) return false;
+  const r = frame.getBoundingClientRect();
+  if (r.width < 10 || r.height < 10 || r.top >= window.innerHeight || r.left >= window.innerWidth) return false;
   const w = window.innerWidth;
   const h = window.innerHeight;
-  const xs = [w - 12 - 6, w - 12 - 32, w - 12 - 58];
-  const ys = [h - 12 - 6, h - 12 - 30, h - 12 - 54];
+  const cx = r.left + r.width / 2;
+  const cy = r.top + r.height / 2;
+  const xs = [r.left + 4, r.left + r.width * 0.25, cx, r.left + r.width * 0.75, r.right - 4];
+  const ys = [r.top + 4, r.top + r.height * 0.25, cy, r.top + r.height * 0.75, r.bottom - 4];
   for (const x of xs) {
     for (const y of ys) {
+      if (x < 0 || y < 0 || x >= w || y >= h) continue;
       for (const el of document.elementsFromPoint(x, y)) {
         if (el.tagName === "IFRAME" || el.closest("#min-widget")) continue;
         if (el === document.documentElement || el === document.body) break;
         if (el.classList.contains("ds-hero-bg") || (el.tagName === "IMG" && el.getAttribute("alt") === "")) continue;
         if (CONTENT_TAGS.has(el.tagName.toUpperCase()) || hasDirectText(el) || isInteractive(el) || isMediaBox(el)) return true;
-        // plain layout wrappers (div/section ...): keep looking underneath
+        // plain layout wrappers (div/section/details ...): keep looking underneath
       }
     }
   }
@@ -232,6 +240,7 @@ export function TawkChat() {
 
     const nav = new MutationObserver(recompute);
     const timers: number[] = [];
+    let poll = 0;
     const start = () => {
       if (!mq.matches) {
         root.classList.remove("tawk-away");
@@ -243,6 +252,8 @@ export function TawkChat() {
       nav.observe(document.body, { attributes: true, attributeFilter: ["class"] });
       watchAvoid();
       recompute();
+      // Content can move under the bubble without a scroll event (images/fonts loading, accordions opening).
+      poll = window.setInterval(recompute, 400);
       timers.push(window.setTimeout(recompute, 1500), window.setTimeout(recompute, 4000));
       // The checkout form mounts a moment after hydration.
       timers.push(window.setTimeout(watchAvoid, 1200), window.setTimeout(watchAvoid, 3500));
@@ -251,6 +262,7 @@ export function TawkChat() {
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("focusin", onFocusIn);
       document.removeEventListener("focusout", onFocusOut);
+      window.clearInterval(poll);
       nav.disconnect();
       timers.splice(0).forEach((t) => window.clearTimeout(t));
       io?.disconnect();
