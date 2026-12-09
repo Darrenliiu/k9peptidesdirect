@@ -18,7 +18,7 @@ export function Footer() {
           <div className="foot-card">
             <div className="foot-grid">
               <div className="foot-brand">
-                <Logo />
+                <Logo light />
                 <p className="foot-tag">Canine peptides. Tested, labeled, shipped direct.</p>
                 <p className="foot-lab">{LAB_LINE}</p>
               </div>

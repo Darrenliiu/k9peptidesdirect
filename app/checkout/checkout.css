@@ -94,3 +94,23 @@ fieldset.co-card{display:flex;flex-direction:column;gap:12px}
 .co-tab{position:relative}
 .co-tab input{top:0;left:0;width:1px!important;height:1px;min-height:0;margin:0}
 .co-promo button{flex:0 0 auto;width:auto;height:auto;border-radius:999px;padding:0 18px;aspect-ratio:auto;align-self:stretch}
+
+/* ================= Pink refresh (preview) ================= */
+.co-wrap{background:var(--pink-soft,#FDF0F5)}
+.co-card{border:1px solid var(--pink-line,#F6D3E1);border-radius:22px;box-shadow:0 10px 30px #C2185B12,0 1px 0 #ffffff}
+.co-card legend,.co-side h2,.co-grand{font-family:var(--sans,'Plus Jakarta Sans',system-ui,sans-serif);font-weight:700;letter-spacing:-.02em}
+.co-step{background:var(--pink,#F48FB1);color:var(--navy,#0B2D5B)}
+.co-banner{background:var(--pink-soft-2,#FCE4EE);border-color:var(--pink-line-2,#F3C4D7);color:var(--ink,#0E1B33)}
+.co-radio.on,.co-tab.on{border-color:var(--pink-deep,#C2185B);background:var(--pink-soft,#FDF0F5);box-shadow:0 0 0 1px var(--pink-deep,#C2185B) inset}
+.co-radio input,.co-check input{accent-color:var(--pink-deep,#C2185B)}
+.co-card input:focus,.co-card select:focus,.co-card textarea:focus{outline:0;border-color:var(--pink-deep,#C2185B);box-shadow:0 0 0 4px #C2185B24}
+.co-tab:has(input:focus-visible){outline:2px solid var(--pink-deep,#C2185B);outline-offset:2px}
+.co-how{background:var(--pink-soft,#FDF0F5)}
+.co-cta{background:var(--pink,#F48FB1);color:var(--navy,#0B2D5B);box-shadow:0 8px 20px #C2185B2e}
+.co-cta:hover:not(:disabled){background:#F7A6C2;box-shadow:0 12px 26px #C2185B40}
+.co-qty{background:var(--pink-soft-2,#FCE4EE);color:#9E1450}
+.co-toggle{background:var(--pink-soft,#FDF0F5);border-color:var(--pink-line,#F6D3E1);color:var(--navy,#0B2D5B)}
+.co-head a,.co-more summary,.co-check a{color:var(--pink-deep,#C2185B)}
+
+/* polish v1: promo button reads as a pill, not a circle */
+.co-promo .co-btn2{min-width:96px;padding:0 20px}

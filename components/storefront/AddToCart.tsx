@@ -74,8 +74,12 @@ export function AddToCart({ product }: { product: CartProduct }) {
         <option value="once">One-time purchase — ${(price / 100).toFixed(0)}</option>
         <option value="sub">Subscribe & save 15% — ${(sub / 100).toFixed(0)}</option>
       </select>
-      <button className="btn" type="submit" style={{ width: "100%", textAlign: "center" }}>
-        {added ? "Added — going to cart" : "Add to cart"}
+      <button className={`btn btn-block atc${added ? " is-added" : ""}`} type="submit">
+        <span className="atc-ic" aria-hidden="true">
+          <svg className="atc-plus" viewBox="0 0 20 20" width="18" height="18"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+          <svg className="atc-check" viewBox="0 0 20 20" width="18" height="18"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </span>
+        <span aria-live="polite">{added ? "Added — going to cart" : "Add to cart"}</span>
       </button>
     </form>
   );

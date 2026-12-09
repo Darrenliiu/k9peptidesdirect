@@ -62,10 +62,10 @@ export function CartClient() {
   }
 
   return (
-    <section className="sec">
+    <section className="sec cart-page">
       <div className="w pd">
         <div>
-          <h2>Your cart</h2>
+          <h1 className="page-title">Your cart</h1>
           {!ready ? <p>Loading cart…</p> : null}
           {error ? <p className="disc">{error}</p> : null}
           {ready && !lines.length ? (
@@ -93,6 +93,7 @@ export function CartClient() {
                         <input
                           type="number"
                           min={0}
+                          aria-label={`Quantity for ${l.name}`}
                           value={l.quantity}
                           style={{ width: 72, minHeight: 44 }}
                           onChange={(e) => updateQty(i, Number(e.target.value))}
@@ -106,16 +107,14 @@ export function CartClient() {
             </div>
           ) : null}
         </div>
-        <div className="card" style={{ padding: 24, alignSelf: "start" }}>
-          <h3>Order summary</h3>
-          <p>
-            Subtotal {formatMoney(subtotal)}
-            <br />
-            Cold-pack shipping <b>{shipping === 0 && subtotal > 0 ? "FREE" : formatMoney(shipping)}</b>
-            <br />
-            <span className="price">Total {formatMoney(subtotal + (lines.length ? shipping : 0))}</span>
-          </p>
-          <a className="btn" href="/checkout" style={{ width: "100%", textAlign: "center" }}>
+        <div className="card cart-sum">
+          <h2>Order summary</h2>
+          <dl className="cart-rows">
+            <div><dt>Subtotal</dt><dd>{formatMoney(subtotal)}</dd></div>
+            <div><dt>Cold-pack shipping</dt><dd>{shipping === 0 && subtotal > 0 ? "FREE" : formatMoney(shipping)}</dd></div>
+            <div className="cart-total"><dt>Total</dt><dd>{formatMoney(subtotal + (lines.length ? shipping : 0))}</dd></div>
+          </dl>
+          <a className="btn btn-block" href="/checkout">
             Continue to request order
           </a>
         </div>

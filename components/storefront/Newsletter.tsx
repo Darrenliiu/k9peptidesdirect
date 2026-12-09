@@ -97,8 +97,13 @@ export function NewsletterForm({
 export function NewsletterCta() {
   return (
     <section className="sec nl-cta" aria-labelledby="nl-cta-h">
-      <PawBg />
-      <div className="w nl-cta-box">
+      <div className="w">
+      <div className="nl-cta-box">
+        <PawBg />
+        <svg className="nl-cta-hex" viewBox="0 0 200 230" aria-hidden="true" focusable="false">
+          <polygon points="100,6 194,60 194,170 100,224 6,170 6,60" />
+          <polygon points="100,46 159,80 159,150 100,184 41,150 41,80" />
+        </svg>
         <div>
           <span className="tag">Newsletter</span>
           <h2 id="nl-cta-h">Stay close to restocks and research notes</h2>
@@ -108,6 +113,7 @@ export function NewsletterCta() {
           </p>
         </div>
         <NewsletterForm source="cta" id="nl-cta-email" submitLabel="Subscribe" />
+      </div>
       </div>
     </section>
   );
