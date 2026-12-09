@@ -951,3 +951,8 @@ main:focus{outline:0}
  .stock,.flag,.mono,.pd-sku,.sku,.pcard .sku,.price small,small,dt,.pd-spec dt,footer .foot-pay,.foot-pay,.crumbs,.crumbs a,.tag,.card .b .tag,.stock i+*{font-size:12px!important}
  input[type=range]{height:44px;min-height:44px;padding:0}
 }
+@media(max-width:1023px){
+ /* checkbox rows in the shop filters and checkout acknowledgements: 44px tap height */
+ label:has(>input[type=checkbox]),label.co-check{min-height:44px;align-items:center}
+ label.co-check input{margin-top:0}
+}
